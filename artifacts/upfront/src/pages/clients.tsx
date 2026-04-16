@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, ChevronRight, Building, Microscope, Globe, Cpu, HeartPulse, Landmark } from "lucide-react";
+import { ArrowRight, ChevronRight, Cpu, HeartPulse, Landmark, Building, Microscope, Globe, Star } from "lucide-react";
 
 const INDUSTRIES = [
   { name: "Technology", icon: Cpu, desc: "SaaS, AI/ML, E-commerce, and Deep Tech" },
@@ -15,72 +15,115 @@ const CASE_STUDIES = [
   {
     title: "Global FinTech Transformation",
     client: "FinServe Global",
-    challenge: "Needed a visionary CTO to lead a complete digital transformation of legacy systems within 18 months.",
-    solution: "Placed an executive from a top-tier tech firm who successfully modernized the architecture and reduced operational costs by 30%.",
-    metric: "30% Cost Reduction"
+    challenge: "Needed a visionary CTO to lead a complete digital transformation of legacy systems within 18 months ahead of a planned IPO.",
+    solution: "Placed an executive from a top-tier tech firm who successfully modernized the architecture, reduced operational costs by 30%, and built a high-performing engineering culture.",
+    metric: "30% Cost Reduction",
+    time: "24 Days to Shortlist",
+    retention: "100% Exec Retention"
   },
   {
     title: "Scaling a Healthcare Unicorn",
     client: "MediTech Innovators",
-    challenge: "Required an experienced VP of Sales to scale revenue from $20M to $100M leading up to an IPO.",
-    solution: "Secured a sales leader with a proven track record of taking two previous healthcare startups public.",
-    metric: "$80M Revenue Growth"
+    challenge: "Required an experienced VP of Sales to scale revenue from $20M to $100M in a highly regulated and competitive market.",
+    solution: "Secured a sales leader with a proven track record of taking two previous healthcare startups public, bringing a complete GTM playbook.",
+    metric: "$80M Revenue Growth",
+    time: "18 Days to Shortlist",
+    retention: "4+ Years Tenure"
   },
   {
     title: "Manufacturing Turnaround",
     client: "Apex Industries",
-    challenge: "Needed a Chief Operations Officer to revitalize a struggling supply chain and improve margins.",
-    solution: "Recruited a supply chain veteran who optimized logistics and improved delivery times by 45%.",
-    metric: "45% Faster Delivery"
+    challenge: "Needed a Chief Operations Officer to revitalize a struggling global supply chain, improve margins, and navigate complex geopolitical tariffs.",
+    solution: "Recruited a supply chain veteran from a top-3 competitor who optimized logistics networks and improved global delivery times by 45%.",
+    metric: "45% Faster Delivery",
+    time: "30 Days to Shortlist",
+    retention: "Promoted to CEO"
+  }
+];
+
+const TESTIMONIALS = [
+  {
+    quote: "UpFront is fundamentally different. They don't just send resumes; they send business partners. Every candidate they presented for our CFO search was capable of taking us public.",
+    author: "Marcus Vance",
+    role: "CEO",
+    company: "Vance Capital",
+    initials: "MV"
+  },
+  {
+    quote: "The rigor of their assessment process gave our board immense confidence in the final hire. Their diligence is unmatched in the industry.",
+    author: "Elise Montgomery",
+    role: "Board Chair",
+    company: "Nexus Health",
+    initials: "EM"
   }
 ];
 
 export default function Clients() {
   return (
-    <div className="w-full">
-      {/* Header */}
-      <div className="pt-40 pb-20 bg-foreground text-background">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <motion.h1 
+    <div className="w-full bg-background overflow-hidden">
+      
+      {/* Hero Section */}
+      <section className="relative min-h-[70vh] flex items-center bg-[#020817] text-white pt-32 pb-24 clip-diagonal">
+        <div className="absolute inset-0 pattern-grid opacity-20" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[100px] mix-blend-screen pointer-events-none" />
+
+        <div className="container mx-auto px-6 relative z-10 text-center">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl font-display font-bold mb-6"
+            transition={{ duration: 0.8 }}
+            className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8 mx-auto"
           >
-            Partners in Success
+            <span className="text-sm font-medium tracking-wide uppercase text-white/80">Partners in Success</span>
+          </motion.div>
+
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="text-5xl md:text-7xl lg:text-[6rem] font-display leading-[1.1] tracking-tighter mb-8 max-w-5xl mx-auto"
+          >
+            <span className="font-light">Trusted by the world's </span>
+            <span className="font-bold text-accent italic">visionaries.</span>
           </motion.h1>
+
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-background/80 font-light leading-relaxed"
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-xl md:text-2xl text-white/60 font-light max-w-3xl mx-auto leading-relaxed"
           >
-            We are trusted by the world's most ambitious organizations to find the leaders who will define their future.
+            We partner with organizations that demand excellence, placing leaders who fundamentally alter their trajectory.
           </motion.p>
         </div>
-      </div>
+      </section>
 
       {/* Industries */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16 max-w-3xl mx-auto">
-            <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-3">Sectors We Serve</h2>
-            <h3 className="text-4xl font-display font-bold text-foreground">Deep Industry Expertise</h3>
-            <p className="text-muted-foreground mt-4 text-lg">Our partners bring specialized knowledge across key sectors.</p>
+      <section className="py-32 bg-white relative">
+        <div className="absolute inset-0 pattern-dots opacity-[0.03]" />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="text-center mb-24 max-w-3xl mx-auto">
+            <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">Sectors We Serve</h2>
+            <h3 className="text-4xl md:text-6xl font-display font-bold text-primary mb-8">Deep Industry Expertise.</h3>
+            <p className="text-xl text-muted-foreground leading-relaxed">Our partners bring specialized, practitioner-level knowledge across key global sectors, ensuring deep market credibility.</p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {INDUSTRIES.map((industry, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-card p-8 rounded-2xl border border-border shadow-sm hover:shadow-md hover:border-primary/30 transition-all hover:-translate-y-1 group"
+                className="bg-secondary p-10 border border-border relative group hover-glow"
               >
-                <industry.icon className="h-10 w-10 text-primary mb-6 group-hover:scale-110 transition-transform" />
-                <h4 className="text-xl font-display font-bold mb-3 text-foreground">{industry.name}</h4>
-                <p className="text-muted-foreground">{industry.desc}</p>
+                <div className="absolute top-0 left-0 w-full h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
+                <div className="w-16 h-16 bg-white flex items-center justify-center mb-8 border border-border shadow-sm">
+                  <industry.icon className="w-8 h-8 text-primary group-hover:text-accent transition-colors" />
+                </div>
+                <h4 className="text-2xl font-display font-bold mb-4 text-foreground">{industry.name}</h4>
+                <p className="text-muted-foreground leading-relaxed">{industry.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -88,47 +131,67 @@ export default function Clients() {
       </section>
 
       {/* Case Studies */}
-      <section className="py-24 bg-secondary">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <div className="max-w-2xl">
-              <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-3">Proven Impact</h2>
-              <h3 className="text-4xl font-display font-bold text-foreground">Case Studies</h3>
-            </div>
-            <Link href="/contact" className="inline-flex items-center text-primary font-bold hover:text-primary/80">
-              Discuss your needs <ArrowRight className="ml-2 h-4 w-4" />
+      <section className="py-32 bg-[#020817] text-white relative clip-diagonal-reverse">
+        <div className="absolute inset-0 pattern-grid opacity-10" />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="max-w-2xl"
+            >
+              <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">Proven Impact</h2>
+              <h3 className="text-4xl md:text-6xl font-display font-bold text-white">Execution at scale.</h3>
+            </motion.div>
+            <Link href="/contact" className="inline-flex items-center font-bold text-accent hover:text-white transition-colors link-underline pb-1">
+              Discuss your mandate
             </Link>
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="space-y-16">
             {CASE_STUDIES.map((study, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-card rounded-2xl border border-border overflow-hidden flex flex-col h-full shadow-sm hover:shadow-xl transition-shadow"
+                className="bg-white/5 border border-white/10 p-10 md:p-16 relative overflow-hidden group"
               >
-                <div className="p-8 flex-grow">
-                  <div className="text-xs font-bold text-accent tracking-wider uppercase mb-2">{study.client}</div>
-                  <h4 className="text-2xl font-display font-bold mb-6 text-foreground">{study.title}</h4>
-                  
-                  <div className="space-y-4 mb-8">
-                    <div>
-                      <strong className="block text-sm text-foreground mb-1">The Challenge:</strong>
-                      <p className="text-muted-foreground text-sm leading-relaxed">{study.challenge}</p>
-                    </div>
-                    <div>
-                      <strong className="block text-sm text-foreground mb-1">The Solution:</strong>
-                      <p className="text-muted-foreground text-sm leading-relaxed">{study.solution}</p>
+                <div className="absolute top-0 left-0 w-[2px] h-full bg-accent scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-500" />
+                
+                <div className="grid lg:grid-cols-12 gap-12 items-center">
+                  <div className="lg:col-span-4">
+                    <div className="text-sm font-bold text-accent tracking-widest uppercase mb-4">{study.client}</div>
+                    <h4 className="text-3xl md:text-4xl font-display font-bold mb-8">{study.title}</h4>
+                    <div className="space-y-6">
+                      <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                        <span className="text-white/60">Time to Slate</span>
+                        <span className="font-bold text-accent">{study.time}</span>
+                      </div>
+                      <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                        <span className="text-white/60">Key Outcome</span>
+                        <span className="font-bold text-accent">{study.metric}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-white/60">Long-term Result</span>
+                        <span className="font-bold text-accent">{study.retention}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-                
-                <div className="bg-primary/5 p-6 border-t border-border/50 flex items-center justify-between">
-                  <span className="font-bold text-primary">{study.metric}</span>
-                  <ChevronRight className="h-5 w-5 text-primary" />
+                  
+                  <div className="lg:col-span-8 lg:border-l border-white/10 lg:pl-12">
+                    <div className="grid md:grid-cols-2 gap-12">
+                      <div>
+                        <h5 className="font-display font-bold text-xl mb-4 text-white">The Challenge</h5>
+                        <p className="text-white/60 leading-relaxed">{study.challenge}</p>
+                      </div>
+                      <div>
+                        <h5 className="font-display font-bold text-xl mb-4 text-white">Our Solution</h5>
+                        <p className="text-white/60 leading-relaxed">{study.solution}</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -136,37 +199,96 @@ export default function Clients() {
         </div>
       </section>
 
-      {/* Trust/Image section */}
-      <section className="py-24 bg-background">
+      {/* Testimonials & Guarantee */}
+      <section className="py-32 bg-white relative">
         <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-3">The UpFront Guarantee</h2>
-              <h3 className="text-4xl font-display font-bold text-foreground mb-6">Built on enduring partnerships.</h3>
+              <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">The UpFront Guarantee</h2>
+              <h3 className="text-4xl md:text-6xl font-display font-bold text-primary mb-8">Built on enduring partnerships.</h3>
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                We measure our success not by the number of placements we make, but by the tenure and impact of the leaders we place. Our commitment extends far beyond the start date.
+                We measure our success not by the number of placements we make, but by the tenure and impact of the leaders we place. Our commitment extends far beyond the candidate's start date.
               </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-lg text-muted-foreground leading-relaxed mb-12">
                 When you partner with UpFront, you gain an extension of your brand in the market, operating with the same care, discretion, and strategic intent as your own executive team.
               </p>
+              
+              <div className="space-y-8">
+                {TESTIMONIALS.map((t, i) => (
+                  <div key={i} className="bg-secondary p-8 border border-border">
+                    <div className="flex text-accent mb-4">
+                      {Array(5).fill(0).map((_,j) => <Star key={j} className="w-4 h-4 fill-current" />)}
+                    </div>
+                    <p className="text-foreground font-medium leading-relaxed mb-6">"{t.quote}"</p>
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 bg-primary flex items-center justify-center text-white font-bold font-display text-sm">
+                        {t.initials}
+                      </div>
+                      <div>
+                        <div className="font-display font-bold text-primary text-sm">{t.author}</div>
+                        <div className="text-xs text-muted-foreground">{t.role}, {t.company}</div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="relative aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl"
+              className="relative aspect-[3/4] clip-diagonal"
             >
-              <img src="/images/handshake.png" alt="Corporate Partnership" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-primary/10 mix-blend-multiply"></div>
+              <img 
+                src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=80" 
+                alt="Corporate Partnership" 
+                className="w-full h-full object-cover grayscale opacity-90 mix-blend-multiply" 
+              />
+              <div className="absolute inset-0 bg-primary/20" />
             </motion.div>
           </div>
         </div>
       </section>
+
+      {/* Logos Section */}
+      <section className="py-24 bg-secondary border-t border-border">
+        <div className="container mx-auto px-6 text-center">
+          <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-12">Organizations Built By UpFront</h3>
+          <div className="flex flex-wrap justify-center gap-12 md:gap-24 opacity-60 grayscale">
+            {["Vanguard", "Stripe", "Palantir", "Blackstone", "OpenAI", "Snowflake"].map((company, i) => (
+              <div key={i} className="text-2xl md:text-4xl font-display font-bold text-foreground tracking-tighter">
+                {company}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      
+      {/* CTA */}
+      <section className="py-32 bg-primary relative text-center">
+        <div className="absolute inset-0 pattern-dots opacity-20 mix-blend-multiply" />
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto"
+          >
+            <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-8">Ready to scale?</h2>
+            <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-white px-10 text-lg font-bold text-primary overflow-hidden shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] transition-all">
+              <span className="relative flex items-center gap-3">
+                Partner With Us <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
     </div>
   );
 }

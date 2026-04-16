@@ -1,163 +1,320 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Briefcase, Building2, LineChart, Network, ArrowRight } from "lucide-react";
+import { Briefcase, LineChart, Target, Globe, ArrowRight, CheckCircle2, ChevronRight, Zap, Shield, Award } from "lucide-react";
 
 const SERVICES = [
   {
     id: "executive-search",
     icon: Briefcase,
     title: "Executive Search",
-    description: "Our flagship service. We identify, engage, and secure transformative C-suite and VP-level leadership that aligns precisely with your strategic vision and corporate culture.",
+    subtitle: "The Flagship Mandate",
+    description: "We identify, engage, and secure transformative C-suite and VP-level leadership that aligns precisely with your strategic vision and corporate culture. We don't just fill seats; we engineer the leadership teams that dictate market dominance.",
     features: [
-      "Comprehensive market mapping and intelligence",
-      "Rigorous competency and behavioral assessment",
-      "Confidential and discreet outreach",
-      "Offer negotiation and onboarding support"
-    ]
+      "Comprehensive global market mapping and intelligence",
+      "Rigorous behavioral and technical competency assessment",
+      "Confidential, partner-led outreach to passive candidates",
+      "Sophisticated offer structuring and negotiation",
+      "100-day integration and onboarding support"
+    ],
+    theme: "dark"
   },
   {
     id: "talent-advisory",
     icon: LineChart,
     title: "Talent Advisory",
-    description: "Strategic consulting to optimize your organizational structure, compensation strategy, and overall talent acquisition processes.",
+    subtitle: "Strategic Architecture",
+    description: "Comprehensive consulting to optimize your organizational structure, compensation strategy, and overall talent acquisition processes. We help you build the infrastructure required to attract and retain elite performers at scale.",
     features: [
-      "Organizational design and restructuring",
-      "Executive compensation benchmarking",
-      "Employer brand consulting",
-      "Leadership assessment and development"
-    ]
+      "Organizational design and restructuring guidance",
+      "Executive compensation benchmarking and equity modeling",
+      "Employer brand consulting for competitive markets",
+      "Leadership assessment and succession planning",
+      "Diversity, Equity, and Inclusion strategy development"
+    ],
+    theme: "light"
   },
   {
     id: "workforce-planning",
-    icon: Building2,
+    icon: Target,
     title: "Workforce Planning",
-    description: "Data-driven approaches to forecast talent needs, identify critical skill gaps, and build resilient, future-ready teams that can execute your business strategy.",
+    subtitle: "Future-Ready Teams",
+    description: "Data-driven approaches to forecast talent needs, identify critical skill gaps, and build resilient teams capable of executing your long-term business strategy in a rapidly evolving macro environment.",
     features: [
-      "Succession planning framework development",
-      "Skills gap analysis and mitigation",
-      "Scalability and growth modeling",
-      "Diversity and inclusion strategy"
-    ]
+      "Predictive talent modeling and capacity planning",
+      "Critical skills gap analysis and mitigation strategies",
+      "Scalability frameworks for hyper-growth phases",
+      "Internal mobility and leadership pipeline development",
+      "Market disruption scenario planning"
+    ],
+    theme: "dark"
   },
   {
     id: "rpo",
-    icon: Network,
+    icon: Globe,
     title: "RPO Solutions",
-    description: "Recruitment Process Outsourcing for organizations facing rapid growth. We embed our experts within your team to scale your hiring capabilities efficiently.",
+    subtitle: "Embedded Scale",
+    description: "End-to-end Recruitment Process Outsourcing for organizations facing rapid, sustained growth. We embed our senior experts directly within your team to scale your hiring capabilities without sacrificing the quality of your talent.",
     features: [
-      "End-to-end recruitment lifecycle management",
-      "Dedicated, embedded talent acquisition teams",
-      "Technology stack optimization",
-      "Metrics-driven performance reporting"
-    ]
+      "Dedicated, embedded elite talent acquisition teams",
+      "Complete recruitment lifecycle management",
+      "Technology stack optimization and implementation",
+      "Metrics-driven performance and ROI reporting",
+      "Agile scaling up or down based on hiring volume"
+    ],
+    theme: "light"
   }
 ];
 
 export default function Services() {
   return (
-    <div className="w-full">
-      {/* Header */}
-      <div className="pt-40 pb-20 bg-foreground text-background">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <motion.h1 
+    <div className="w-full bg-background overflow-hidden">
+      
+      {/* Hero Section */}
+      <section className="relative min-h-[70vh] flex items-center bg-[#020817] text-white pt-32 pb-24 clip-diagonal">
+        <div className="absolute inset-0 pattern-grid opacity-20" />
+        <div className="absolute top-1/4 right-1/4 w-[800px] h-[800px] bg-primary/30 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
+
+        <div className="container mx-auto px-6 relative z-10 text-center">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl font-display font-bold mb-6"
+            transition={{ duration: 0.8 }}
+            className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8 mx-auto"
           >
-            Our Services
+            <span className="text-sm font-medium tracking-wide uppercase text-white/80">Capabilities</span>
+          </motion.div>
+
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="text-5xl md:text-7xl lg:text-[6rem] font-display leading-[1.1] tracking-tighter mb-8 max-w-5xl mx-auto"
+          >
+            <span className="font-light">Architecting the </span>
+            <span className="font-bold text-accent italic">modern enterprise.</span>
           </motion.h1>
+
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-xl text-background/80 font-light leading-relaxed"
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-xl md:text-2xl text-white/60 font-light max-w-3xl mx-auto leading-relaxed"
           >
-            Comprehensive talent solutions designed to build high-performing organizations.
+            Comprehensive talent solutions designed for organizations operating at the absolute highest levels of their industry.
           </motion.p>
-        </div>
-      </div>
-
-      {/* Services List */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-6 max-w-6xl">
-          <div className="space-y-24">
-            {SERVICES.map((service, index) => (
-              <motion.div
-                key={service.id}
-                id={service.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                className={`flex flex-col ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'} gap-12 lg:gap-20 items-center`}
-              >
-                <div className="flex-1 w-full">
-                  <div className="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-8">
-                    <service.icon className="h-8 w-8" />
-                  </div>
-                  <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-foreground">{service.title}</h2>
-                  <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                    {service.description}
-                  </p>
-                  <ul className="space-y-4 mb-8">
-                    {service.features.map((feature, i) => (
-                      <li key={i} className="flex items-start text-foreground font-medium">
-                        <div className="mr-4 mt-1 w-2 h-2 rounded-full bg-accent flex-shrink-0" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href="/contact" className="inline-flex items-center text-primary font-bold hover:text-primary/80 transition-colors">
-                    Discuss your needs <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </div>
-                
-                <div className="flex-1 w-full bg-secondary rounded-3xl p-8 lg:p-12 border border-border flex items-center justify-center min-h-[400px] shadow-sm">
-                   {/* Abstract representation placeholder */}
-                   <div className="relative w-full max-w-sm aspect-square bg-gradient-to-tr from-primary/5 to-accent/5 rounded-full blur-3xl opacity-50 absolute"></div>
-                   <div className="relative z-10 text-center">
-                     <service.icon className="h-32 w-32 text-primary/20 mx-auto" />
-                   </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Process Section */}
-      <section className="py-24 bg-secondary">
-        <div className="container mx-auto px-6 text-center max-w-4xl">
-          <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-3">Methodology</h2>
-          <h3 className="text-3xl md:text-5xl font-display font-bold mb-16">The UpFront Process</h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
-             {/* Connection line for desktop */}
-            <div className="hidden md:block absolute top-1/2 left-0 w-full h-px bg-border -translate-y-1/2 z-0"></div>
-            
+      {/* Detailed Services */}
+      <section className="py-16">
+        {SERVICES.map((service, index) => {
+          const isDark = service.theme === "dark";
+          return (
+            <div key={service.id} className={`w-full ${isDark ? 'bg-[#020817] text-white' : 'bg-white text-foreground'} py-32 relative overflow-hidden`}>
+              {isDark && <div className="absolute inset-0 pattern-grid opacity-10" />}
+              {!isDark && <div className="absolute inset-0 pattern-dots opacity-[0.03]" />}
+              
+              <div className="container mx-auto px-6 relative z-10">
+                <div className={`grid lg:grid-cols-12 gap-16 items-center ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
+                  
+                  <div className={`lg:col-span-5 ${index % 2 !== 0 ? 'lg:order-2' : 'lg:order-1'}`}>
+                    <motion.div
+                      initial={{ opacity: 0, x: index % 2 !== 0 ? 30 : -30 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      className="relative"
+                    >
+                      <div className={`w-20 h-20 flex items-center justify-center mb-8 border ${isDark ? 'bg-white/5 border-white/10 text-white' : 'bg-secondary border-border text-primary'}`}>
+                        <service.icon className={`w-10 h-10 ${isDark ? 'text-accent' : 'text-primary'}`} />
+                      </div>
+                      
+                      <div className={`text-sm font-bold tracking-widest uppercase mb-4 ${isDark ? 'text-accent' : 'text-accent'}`}>
+                        {service.subtitle}
+                      </div>
+                      
+                      <h2 className="text-4xl md:text-6xl font-display font-bold mb-8">
+                        {service.title}
+                      </h2>
+                      
+                      <p className={`text-lg leading-relaxed mb-12 ${isDark ? 'text-white/70' : 'text-muted-foreground'}`}>
+                        {service.description}
+                      </p>
+
+                      <Link href="/contact" className={`group inline-flex items-center text-lg font-bold transition-colors ${isDark ? 'text-white hover:text-accent' : 'text-primary hover:text-accent'}`}>
+                        Start a Search <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" />
+                      </Link>
+                    </motion.div>
+                  </div>
+                  
+                  <div className={`lg:col-span-6 lg:col-start-7 ${index % 2 !== 0 ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      className={`p-10 md:p-14 border ${isDark ? 'bg-white/5 border-white/10 backdrop-blur-sm' : 'bg-secondary border-border'} relative overflow-hidden group`}
+                    >
+                      <div className={`absolute top-0 left-0 w-[2px] h-full ${isDark ? 'bg-accent' : 'bg-primary'} scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-500`} />
+                      
+                      <h3 className="text-2xl font-display font-bold mb-8">Key Capabilities</h3>
+                      <ul className="space-y-6">
+                        {service.features.map((feature, i) => (
+                          <li key={i} className="flex items-start">
+                            <CheckCircle2 className={`w-6 h-6 mr-4 flex-shrink-0 mt-0.5 ${isDark ? 'text-accent' : 'text-primary'}`} />
+                            <span className={`text-lg ${isDark ? 'text-white/80' : 'text-foreground/80'}`}>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
+      {/* Methodology */}
+      <section className="py-32 bg-secondary relative clip-diagonal-reverse">
+        <div className="absolute inset-0 pattern-dots opacity-[0.03]" />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="text-center mb-24 max-w-4xl mx-auto">
+            <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">Methodology</h2>
+            <h3 className="text-4xl md:text-6xl font-display font-bold text-primary mb-8">The Science of Selection.</h3>
+            <p className="text-xl text-muted-foreground leading-relaxed">Our proprietary search process eliminates the variables of traditional recruitment, relying instead on rigorous data, deep networks, and behavioral science.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { step: "01", title: "Discover", desc: "Deep dive into your culture, needs, and strategic goals." },
-              { step: "02", title: "Map", desc: "Extensive market research and target candidate identification." },
-              { step: "03", title: "Assess", desc: "Rigorous vetting of technical skills and cultural alignment." },
-              { step: "04", title: "Secure", desc: "Offer negotiation and comprehensive onboarding support." }
+              { step: "01", icon: Target, title: "Discovery & Blueprinting", desc: "We conduct an immersive organizational audit to define not just the technical requirements, but the behavioral competencies needed to succeed within your specific culture." },
+              { step: "02", icon: Globe, title: "Market Mapping", desc: "Our research team constructs an exhaustive map of the relevant talent landscape, identifying both active candidates and the passive elite who are not actively looking." },
+              { step: "03", icon: Shield, title: "Rigorous Assessment", desc: "Candidates undergo multi-stage behavioral and technical evaluations, referencing our proprietary framework to ensure alignment with your strategic mandate." },
+              { step: "04", icon: Award, title: "Execution & Integration", desc: "We manage the entire offer process, navigating complex compensation structures, and provide a 100-day integration plan to ensure immediate impact." }
             ].map((item, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="relative z-10 bg-card p-6 rounded-2xl border border-border shadow-sm flex flex-col items-center"
+                className="bg-white p-10 border border-border relative hover-glow group"
               >
-                <div className="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold text-lg mb-6 shadow-md shadow-primary/20">
-                  {item.step}
+                <div className="absolute top-0 left-0 w-full h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
+                <div className="text-5xl font-display font-black text-primary/5 absolute right-6 top-6">{item.step}</div>
+                
+                <div className="w-14 h-14 bg-secondary flex items-center justify-center mb-8 border border-border group-hover:border-accent transition-colors">
+                  <item.icon className="w-6 h-6 text-primary group-hover:text-accent transition-colors" />
                 </div>
-                <h4 className="font-display font-bold text-lg mb-2">{item.title}</h4>
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
+                
+                <h4 className="text-2xl font-display font-bold mb-4 text-foreground relative z-10">{item.title}</h4>
+                <p className="text-muted-foreground leading-relaxed text-sm relative z-10">{item.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Pricing Model */}
+      <section className="py-32 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="mb-20 text-center max-w-3xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-primary mb-6">Partnership Models.</h2>
+            <p className="text-lg text-muted-foreground">We structure our engagements to align entirely with your objectives, prioritizing quality and long-term retention over quick, transactional placements.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+            {/* Retained */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-[#020817] text-white p-12 border border-[#020817] relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-3xl mix-blend-screen" />
+              <div className="absolute inset-0 pattern-grid opacity-10" />
+              
+              <div className="relative z-10">
+                <div className="inline-block px-3 py-1 bg-accent text-white text-xs font-bold uppercase tracking-widest mb-6">Recommended for C-Suite</div>
+                <h3 className="text-4xl font-display font-bold mb-6">Retained Search</h3>
+                <p className="text-white/70 mb-10 leading-relaxed text-lg">A dedicated, exclusive partnership ensuring absolute priority and guaranteed execution for your most critical leadership mandates.</p>
+                
+                <ul className="space-y-4 mb-12">
+                  {[
+                    "Guaranteed dedicated resources until placement",
+                    "Exclusive access to proprietary market mapping",
+                    "Deep behavioral and psychometric assessments",
+                    "Comprehensive 1-year replacement guarantee",
+                    "Weekly detailed progress reporting"
+                  ].map((feature, i) => (
+                    <li key={i} className="flex items-start">
+                      <ChevronRight className="w-5 h-5 text-accent mr-3 flex-shrink-0 mt-0.5" />
+                      <span className="text-white/90">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                
+                <Link href="/contact" className="block w-full py-4 text-center bg-accent font-bold text-white hover:bg-white hover:text-primary transition-colors">
+                  Discuss Retained Engagement
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Contingent / Container */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-secondary p-12 border border-border flex flex-col justify-between"
+            >
+              <div>
+                <div className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-6">For Director & VP Level</div>
+                <h3 className="text-4xl font-display font-bold text-primary mb-6">Container Search</h3>
+                <p className="text-muted-foreground mb-10 leading-relaxed text-lg">A hybrid model balancing the dedicated focus of retained search with the performance-based structure of contingent models.</p>
+                
+                <ul className="space-y-4 mb-12">
+                  {[
+                    "Priority resource allocation",
+                    "Targeted active market outreach",
+                    "Standard behavioral interviewing",
+                    "90-day replacement guarantee",
+                    "Bi-weekly milestone updates"
+                  ].map((feature, i) => (
+                    <li key={i} className="flex items-start">
+                      <ChevronRight className="w-5 h-5 text-primary mr-3 flex-shrink-0 mt-0.5" />
+                      <span className="text-foreground/80">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              
+              <Link href="/contact" className="block w-full py-4 text-center border-2 border-primary font-bold text-primary hover:bg-primary hover:text-white transition-colors">
+                Discuss Container Engagement
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-32 bg-primary relative text-center">
+        <div className="absolute inset-0 pattern-dots opacity-20 mix-blend-multiply" />
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto"
+          >
+            <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-8">Elevate your leadership.</h2>
+            <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-white px-10 text-lg font-bold text-primary overflow-hidden shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] transition-all">
+              <span className="relative flex items-center gap-3">
+                Initiate a Mandate <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
     </div>
   );
 }
