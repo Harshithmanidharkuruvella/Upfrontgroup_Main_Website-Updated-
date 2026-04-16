@@ -1,0 +1,622 @@
+# UpFront - Complete Design System & Specification
+
+## Design Philosophy
+
+**Aesthetic Direction: "Professional Dynamism"**
+- Clean, modern corporate design with dynamic energy
+- Bold typography with strategic color accents
+- Sophisticated animations that convey forward momentum
+- Trust-building through clarity and professionalism
+- Emphasis on human connection in recruitment
+
+**Core Theme: Movement & Progress**
+The design embodies "moving forward" - reflecting both career progression and company growth.
+
+---
+
+## Visual Identity
+
+### Color Palette
+
+**Primary Colors:**
+- `--primary`: #0A66C2 (Professional Blue - LinkedIn-inspired trust)
+- `--primary-dark`: #004182
+- `--primary-light`: #378FE9
+
+**Secondary Colors:**
+- `--accent`: #FF6B35 (Energy Orange - Call-to-action)
+- `--accent-dark`: #E85A2A
+- `--accent-light`: #FF8558
+
+**Neutral Colors:**
+- `--dark`: #1A1A1A (Almost black)
+- `--gray-900`: #2D2D2D
+- `--gray-800`: #404040
+- `--gray-700`: #525252
+- `--gray-600`: #6B6B6B
+- `--gray-500`: #9E9E9E
+- `--gray-400`: #C4C4C4
+- `--gray-300`: #E0E0E0
+- `--gray-200`: #F0F0F0
+- `--gray-100`: #F8F8F8
+- `--white`: #FFFFFF
+
+**Semantic Colors:**
+- `--success`: #10B981
+- `--warning`: #F59E0B
+- `--error`: #EF4444
+- `--info`: #3B82F6
+
+**Background Gradients:**
+- Hero gradient: `linear-gradient(135deg, #0A66C2 0%, #004182 100%)`
+- Card gradient: `linear-gradient(180deg, rgba(10, 102, 194, 0.05) 0%, rgba(255, 255, 255, 0) 100%)`
+- Accent gradient: `linear-gradient(90deg, #FF6B35 0%, #FF8558 100%)`
+
+### Typography
+
+**Primary Font Family: "Outfit"** (Modern geometric sans - professional yet approachable)
+- Weights: 300, 400, 500, 600, 700, 800
+
+**Secondary Font: "Inter"** (Body text - exceptional readability)
+- Weights: 400, 500, 600
+
+**Font Scale:**
+```
+--text-xs: 0.75rem (12px)
+--text-sm: 0.875rem (14px)
+--text-base: 1rem (16px)
+--text-lg: 1.125rem (18px)
+--text-xl: 1.25rem (20px)
+--text-2xl: 1.5rem (24px)
+--text-3xl: 1.875rem (30px)
+--text-4xl: 2.25rem (36px)
+--text-5xl: 3rem (48px)
+--text-6xl: 3.75rem (60px)
+--text-7xl: 4.5rem (72px)
+```
+
+**Typography Usage:**
+- Headings: Outfit (600-800 weight)
+- Body: Inter (400-500 weight)
+- Buttons: Outfit (600 weight)
+- Labels: Inter (500 weight)
+
+### Spacing System
+
+```
+--space-1: 0.25rem (4px)
+--space-2: 0.5rem (8px)
+--space-3: 0.75rem (12px)
+--space-4: 1rem (16px)
+--space-5: 1.5rem (24px)
+--space-6: 2rem (32px)
+--space-8: 3rem (48px)
+--space-10: 4rem (64px)
+--space-12: 6rem (96px)
+--space-16: 8rem (128px)
+```
+
+### Border Radius
+
+```
+--radius-sm: 0.375rem (6px)
+--radius-md: 0.5rem (8px)
+--radius-lg: 0.75rem (12px)
+--radius-xl: 1rem (16px)
+--radius-2xl: 1.5rem (24px)
+--radius-full: 9999px
+```
+
+### Shadows
+
+```
+--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05)
+--shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07)
+--shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1)
+--shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15)
+--shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.25)
+--shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06)
+```
+
+---
+
+## Component Library
+
+### 1. Navigation Bar
+
+**Desktop Navigation:**
+- Fixed position, transparent on scroll start
+- Blurred background with backdrop-filter on scroll
+- Logo left, navigation center, CTA button right
+- Smooth color transition on scroll
+- Active page indicator with underline animation
+
+**Mobile Navigation:**
+- Hamburger menu (animated to X)
+- Full-screen overlay menu
+- Slide-in animation from right
+- Staggered menu item appearance
+
+### 2. Hero Section
+
+**Layout:**
+- Full viewport height
+- Diagonal split design: Left = content, Right = visual element
+- Gradient background with animated mesh pattern
+- Floating particles effect
+- Parallax scrolling elements
+
+**Elements:**
+- Large heading (--text-6xl or --text-7xl)
+- Subtitle with typewriter effect
+- Dual CTAs: Primary (solid) + Secondary (outline)
+- Trust indicators (client logos, stats)
+
+### 3. Cards
+
+**Standard Card:**
+```css
+background: white
+border-radius: var(--radius-xl)
+box-shadow: var(--shadow-md)
+padding: var(--space-6)
+transition: all 0.3s ease
+hover: transform translateY(-4px), shadow-xl
+```
+
+**Feature Card:**
+- Icon at top (60px circle with gradient background)
+- Heading (--text-2xl)
+- Description (--text-base)
+- Optional link/CTA
+
+**Testimonial Card:**
+- Quote icon
+- Testimonial text (italic)
+- Avatar + Name + Role
+- Company logo (optional)
+- 5-star rating display
+
+**Job Card:**
+- Job title (bold)
+- Company/Department
+- Location + Job type badges
+- Salary range (optional)
+- Key requirements (3-4 bullets)
+- Apply button
+
+### 4. Buttons
+
+**Primary Button:**
+```css
+background: var(--primary)
+color: white
+padding: 12px 32px
+border-radius: var(--radius-lg)
+font-weight: 600
+box-shadow: 0 4px 14px rgba(10, 102, 194, 0.4)
+hover: background var(--primary-dark), translateY(-2px)
+```
+
+**Secondary Button:**
+```css
+background: transparent
+border: 2px solid var(--primary)
+color: var(--primary)
+hover: background var(--primary), color white
+```
+
+**Accent Button:**
+```css
+background: linear-gradient(90deg, #FF6B35, #FF8558)
+color: white
+box-shadow: 0 4px 14px rgba(255, 107, 53, 0.4)
+```
+
+### 5. Forms
+
+**Input Fields:**
+```css
+border: 2px solid var(--gray-300)
+border-radius: var(--radius-md)
+padding: 12px 16px
+font-size: var(--text-base)
+transition: border-color 0.3s
+focus: border-color var(--primary), outline none, box-shadow 0 0 0 3px rgba(10, 102, 194, 0.1)
+```
+
+**Form Layout:**
+- Labels above inputs
+- Error messages below with icon
+- Success states with checkmark
+- File upload with drag-and-drop area
+
+### 6. Sections
+
+**Standard Section:**
+```css
+padding: var(--space-16) var(--space-6)
+max-width: 1200px
+margin: 0 auto
+```
+
+**Alternating Backgrounds:**
+- White sections
+- Light gray (--gray-100) sections
+- Accent sections with gradient backgrounds
+
+---
+
+## Page Designs
+
+### Home Page
+
+**Section Order:**
+1. Hero Section
+   - Animated headline
+   - Dual CTAs
+   - Floating client logos
+
+2. Company Highlights
+   - 3-4 stat cards with count-up animation
+   - Grid layout
+
+3. Services Preview
+   - 3-column grid
+   - Icon + Heading + Description
+   - "Learn More" links
+
+4. Featured Clients
+   - Logo carousel (auto-scroll)
+   - Hover effects on logos
+
+5. Testimonials
+   - Carousel with 3 visible cards
+   - Auto-play with pause on hover
+   - Navigation dots
+
+6. FAQ Section
+   - Accordion style
+   - Smooth expand/collapse
+   - Icon rotation animation
+
+7. CTA Section
+   - Full-width gradient background
+   - "Join Our Team" heading
+   - Button to Careers page
+
+### About Page
+
+**Layout:**
+1. Hero section with company image
+2. Mission & Vision cards (side-by-side)
+3. Company story (timeline design)
+4. Team section (if applicable)
+5. Values grid (icon-based)
+
+### Services Page
+
+**Layout:**
+1. Hero section
+2. Services grid (detailed cards)
+3. Process timeline
+4. Case studies slider
+5. CTA section
+
+### Clients Page
+
+**Layout:**
+1. Hero section
+2. Client logo grid (filterable by industry)
+3. Featured projects (case study cards)
+4. Testimonials integration
+5. Partnership CTA
+
+### Careers Page
+
+**Layout:**
+1. Hero section ("Join Our Team")
+2. Company culture section (images + values)
+3. Benefits grid
+4. Job listings (filterable)
+   - Search bar
+   - Filter by: Department, Location, Job Type
+   - Job cards in grid
+5. Application process timeline
+6. Contact section
+
+### Contact Page
+
+**Layout:**
+1. Hero section
+2. Contact form (left) + Contact info card (right)
+3. Map embed (Google Maps)
+4. Social media links
+5. Office locations (if multiple)
+
+### Terms & Privacy Pages
+
+**Layout:**
+- Clean typography-focused design
+- Table of contents (sticky sidebar)
+- Sections with clear headings
+- Last updated date
+- Print-friendly styling
+
+### Admin Dashboard
+
+**Layout:**
+1. Sidebar navigation
+   - Dashboard
+   - Manage Jobs
+   - Manage Applications
+   - Manage Content
+   - Settings
+
+2. Main content area
+   - Stats cards
+   - Recent applications table
+   - Quick actions
+
+3. Data tables
+   - Search & filter
+   - Sorting
+   - Pagination
+   - Action buttons (Edit, Delete)
+
+---
+
+## Animations & Interactions
+
+### Page Load Animations
+
+**Staggered Fade-In:**
+```css
+opacity: 0
+transform: translateY(30px)
+animation: fadeInUp 0.6s ease forwards
+animation-delay: 0s, 0.1s, 0.2s, 0.3s (for consecutive elements)
+```
+
+**Hero Elements:**
+- Heading: Slide in from left
+- Subtitle: Fade in with delay
+- Buttons: Pop in with scale
+- Image: Slide in from right
+
+### Scroll Animations
+
+**Intersection Observer triggers:**
+- Fade in elements when 20% visible
+- Count-up animations for stats
+- Progress bars fill
+- Testimonials slide in
+
+### Micro-interactions
+
+**Button Hover:**
+- Scale: 1.02
+- Lift: translateY(-2px)
+- Shadow increase
+- Color darken
+
+**Card Hover:**
+- Lift: translateY(-8px)
+- Shadow: --shadow-xl
+- Border glow (optional)
+
+**Icon Animations:**
+- Rotate on hover
+- Bounce on click
+- Pulse for notifications
+
+### Navigation Animations
+
+**Scroll Progress Bar:**
+- Fixed at top
+- Width increases with scroll percentage
+- Accent color
+
+**Sticky Header:**
+- Transparent to solid background transition
+- Height reduction on scroll
+- Logo size adjustment
+
+---
+
+## Responsive Design
+
+### Breakpoints
+
+```css
+--mobile: 480px
+--tablet: 768px
+--laptop: 1024px
+--desktop: 1280px
+--wide: 1536px
+```
+
+### Mobile-First Approach
+
+**Mobile (< 768px):**
+- Single column layouts
+- Full-width cards
+- Hamburger navigation
+- Touch-friendly buttons (min 44px height)
+- Reduced font sizes
+
+**Tablet (768px - 1024px):**
+- 2-column grids
+- Sidebar navigation option
+- Medium font sizes
+
+**Desktop (> 1024px):**
+- 3-4 column grids
+- Horizontal navigation
+- Hover effects enabled
+- Full font scale
+
+---
+
+## Accessibility
+
+**WCAG 2.1 AA Compliance:**
+- Color contrast ratio: 4.5:1 for normal text, 3:1 for large text
+- Keyboard navigation support
+- Focus indicators (2px outline)
+- Screen reader friendly (aria-labels, semantic HTML)
+- Alt text for all images
+- Form labels and error messages
+- Skip navigation link
+
+**Focus States:**
+```css
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+```
+
+---
+
+## Performance Optimization
+
+**Images:**
+- WebP format with fallbacks
+- Lazy loading (loading="lazy")
+- Responsive images (srcset)
+- Optimized dimensions
+
+**Fonts:**
+- Self-hosted or Google Fonts
+- font-display: swap
+- Subset fonts (Latin only)
+
+**CSS:**
+- Critical CSS inline
+- Minified production builds
+- CSS variables for theme
+
+**JavaScript:**
+- Code splitting
+- Lazy load components
+- Minimal third-party scripts
+
+---
+
+## Tech Stack Implementation Notes
+
+### React Components Structure
+
+```
+src/
+├── components/
+│   ├── common/
+│   │   ├── Button.jsx
+│   │   ├── Card.jsx
+│   │   ├── Input.jsx
+│   │   ├── Modal.jsx
+│   │   └── Loader.jsx
+│   ├── layout/
+│   │   ├── Header.jsx
+│   │   ├── Footer.jsx
+│   │   └── Container.jsx
+│   ├── sections/
+│   │   ├── Hero.jsx
+│   │   ├── Testimonials.jsx
+│   │   ├── FAQ.jsx
+│   │   └── Stats.jsx
+│   └── forms/
+│       ├── ContactForm.jsx
+│       ├── ApplicationForm.jsx
+│       └── JobForm.jsx
+├── pages/
+│   ├── Home.jsx
+│   ├── About.jsx
+│   ├── Services.jsx
+│   ├── Clients.jsx
+│   ├── Careers.jsx
+│   ├── Contact.jsx
+│   ├── Terms.jsx
+│   ├── Privacy.jsx
+│   └── admin/
+│       ├── Dashboard.jsx
+│       ├── ManageJobs.jsx
+│       ├── ManageApplications.jsx
+│       └── ManageContent.jsx
+├── styles/
+│   ├── globals.css
+│   ├── variables.css
+│   └── animations.css
+├── utils/
+│   ├── api.js
+│   └── helpers.js
+└── hooks/
+    ├── useScroll.js
+    ├── useIntersection.js
+    └── useForm.js
+```
+
+### Node.js Backend Structure
+
+```
+server/
+├── config/
+│   ├── db.js
+│   └── auth.js
+├── models/
+│   ├── Job.js
+│   ├── Application.js
+│   ├── Client.js
+│   └── Testimonial.js
+├── routes/
+│   ├── jobs.js
+│   ├── applications.js
+│   ├── content.js
+│   └── auth.js
+├── controllers/
+│   ├── jobController.js
+│   ├── applicationController.js
+│   └── contentController.js
+├── middleware/
+│   ├── auth.js
+│   └── validation.js
+└── server.js
+```
+
+---
+
+## Deployment Checklist
+
+- [ ] Environment variables configured
+- [ ] MongoDB connection string
+- [ ] Google OAuth credentials
+- [ ] Email service configured
+- [ ] CDN for images
+- [ ] SSL certificate
+- [ ] Domain configured
+- [ ] Analytics integrated (Google Analytics)
+- [ ] SEO meta tags
+- [ ] Sitemap.xml
+- [ ] Robots.txt
+- [ ] 404 page
+- [ ] Error boundaries
+- [ ] Loading states
+- [ ] Success/Error notifications
+
+---
+
+## Design Principles Summary
+
+1. **Clarity**: Every element serves a purpose
+2. **Consistency**: Design system enforced across all pages
+3. **Hierarchy**: Clear visual hierarchy guides user attention
+4. **Accessibility**: Inclusive design for all users
+5. **Performance**: Fast, optimized experience
+6. **Delight**: Thoughtful animations and interactions
+7. **Trust**: Professional, credible presentation
+8. **Conversion**: Clear CTAs and user flows
+
+---
+
+This design system ensures a cohesive, professional, and engaging web presence for UpFront that effectively showcases the company while facilitating recruitment goals.

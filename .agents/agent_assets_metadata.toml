@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "kd4UV_SwldAlX4iOaf6vs"
+uri = "file://artifacts/upfront/public/images/office-hero.png"
+type = "image"
+title = "Corporate office interior"
+
+[[generated]]
+id = "atRljGCeXLgmneSuwwExV"
+uri = "file://artifacts/upfront/public/images/team.png"
+type = "image"
+title = "Executive team meeting"
+
+[[generated]]
+id = "N9TtEECCQBZU-3EKXUXKn"
+uri = "file://artifacts/upfront/public/images/abstract-bg.png"
+type = "image"
+title = "Abstract corporate background"
+
+[[generated]]
+id = "3RAz-eBg11UgaT2TfwJzt"
+uri = "file://artifacts/upfront/public/images/handshake.png"
+type = "image"
+title = "Corporate handshake"
