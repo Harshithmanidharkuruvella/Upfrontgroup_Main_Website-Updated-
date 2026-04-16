@@ -1,15 +1,31 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, Target, Shield, Compass, Users, CheckCircle2, TrendingUp } from "lucide-react";
+import { MagneticButton } from "@/components/ui/magnetic-button";
 
 export default function About() {
+  const { scrollY } = useScroll();
+  const heroBgY = useTransform(scrollY, [0, 1000], ["0%", "20%"]);
+  
   return (
     <div className="w-full bg-background overflow-hidden">
       
       {/* Hero Section */}
       <section className="relative min-h-[80vh] flex items-center bg-[#020817] text-white pt-32 pb-24 overflow-hidden clip-diagonal">
-        <div className="absolute inset-0 pattern-grid opacity-20" />
-        <div className="absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[100px] mix-blend-screen pointer-events-none" />
+        <motion.div 
+          className="absolute inset-0 z-0"
+          style={{ y: heroBgY }}
+        >
+          <img 
+            src="/images/executive-leader.png" 
+            alt="Executive" 
+            className="w-full h-[120%] object-cover object-top opacity-30 grayscale mix-blend-screen"
+            style={{ filter: "contrast(1.1) saturate(0.9)" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#020817]/80 via-[#020817]/60 to-[#020817]" />
+        </motion.div>
+        
+        <div className="absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[100px] mix-blend-screen pointer-events-none z-0" />
 
         <div className="container mx-auto px-6 relative z-10 text-center">
           <motion.div
@@ -22,9 +38,9 @@ export default function About() {
           </motion.div>
 
           <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
+            initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="text-5xl md:text-7xl lg:text-[6rem] font-display leading-[1.1] tracking-tighter mb-8 max-w-4xl mx-auto"
           >
             <span className="font-light">We place the leaders who </span>
@@ -71,28 +87,40 @@ export default function About() {
             </motion.div>
             
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="aspect-[4/5] bg-secondary border border-border p-8 md:p-12 relative overflow-hidden group">
-                <div className="absolute inset-0 pattern-dots opacity-20" />
-                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl" />
+              <div className="aspect-[4/5] bg-secondary border border-border relative overflow-hidden group">
+                <img 
+                  src="/images/partnership-handshake.png" 
+                  alt="Partnership" 
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  style={{ filter: "contrast(1.05) saturate(0.9)" }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#020817]/90 via-[#020817]/60 to-transparent" />
                 
-                <div className="relative z-10 h-full flex flex-col justify-between">
-                  <div className="space-y-12 border-l-2 border-primary/20 pl-8 ml-4">
+                <div className="relative z-10 h-full flex flex-col justify-end p-8 md:p-12">
+                  <div className="space-y-12 border-l-2 border-accent/40 pl-8 ml-4">
                     {[
                       { year: "2009", text: "Founded in New York with a mandate to elevate the executive search standard." },
                       { year: "2014", text: "Expanded operations to London, establishing our global financial services practice." },
                       { year: "2018", text: "Launched our proprietary behavioral assessment framework." },
                       { year: "2023", text: "Recognized as the premier search partner for Series B+ technology companies." }
                     ].map((item, i) => (
-                      <div key={i} className="relative">
-                        <div className="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-white shadow-sm" />
-                        <h4 className="text-2xl font-display font-bold text-primary mb-2">{item.year}</h4>
-                        <p className="text-muted-foreground">{item.text}</p>
-                      </div>
+                      <motion.div 
+                        key={i} 
+                        initial={{ opacity: 0, x: -20 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.08, duration: 0.5 }}
+                        className="relative"
+                      >
+                        <div className="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-accent shadow-sm" />
+                        <h4 className="text-2xl font-display font-bold text-white mb-2">{item.year}</h4>
+                        <p className="text-white/70">{item.text}</p>
+                      </motion.div>
                     ))}
                   </div>
                 </div>
@@ -140,11 +168,19 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="py-32 bg-white">
+      <section className="py-32 bg-white relative">
         <div className="container mx-auto px-6">
           <div className="text-center mb-24 max-w-3xl mx-auto">
             <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">Core Principles</h2>
-            <h3 className="text-4xl md:text-6xl font-display font-bold text-primary">The values that define us.</h3>
+            <motion.h3 
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-6xl font-display font-bold text-primary"
+            >
+              The values that define us.
+            </motion.h3>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
@@ -158,10 +194,10 @@ export default function About() {
             ].map((value, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
                 className="group"
               >
                 <div className="w-16 h-16 bg-secondary flex items-center justify-center mb-8 border border-border group-hover:border-accent transition-colors">
@@ -175,9 +211,16 @@ export default function About() {
         </div>
       </section>
 
-      {/* Leadership Philosophy */}
-      <section className="py-32 bg-[#020817] text-white relative clip-diagonal-reverse">
-        <div className="absolute inset-0 pattern-grid opacity-10" />
+      {/* Leadership Philosophy with Premium Image */}
+      <section className="py-32 bg-[#020817] text-white relative clip-diagonal-reverse overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src="/images/team-meeting.png" 
+            alt="Team Meeting" 
+            className="w-full h-full object-cover opacity-20 mix-blend-screen grayscale"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#020817] via-[#020817]/80 to-[#020817]" />
+        </div>
         <div className="container mx-auto px-6 relative z-10 text-center max-w-4xl">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -200,23 +243,28 @@ export default function About() {
       <section className="py-32 bg-secondary text-center relative z-10">
         <div className="container mx-auto px-6 max-w-3xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             viewport={{ once: true }}
           >
             <h2 className="text-4xl md:text-6xl font-display font-bold text-primary mb-8">Ready to define your future?</h2>
             <p className="text-xl text-muted-foreground mb-12 leading-relaxed">Whether you are looking to hire transformative talent or seeking to take the next step in your own career, we want to hear from you.</p>
             
             <div className="flex flex-col sm:flex-row justify-center gap-6">
-              <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-primary px-10 text-lg font-bold text-white overflow-hidden hover-glow">
-                <div className="absolute inset-0 w-0 bg-accent transition-all duration-[250ms] ease-out group-hover:w-full" />
-                <span className="relative flex items-center gap-3">
-                  Partner With Us <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-              <Link href="/careers" className="group inline-flex h-16 items-center justify-center border-2 border-primary bg-transparent px-10 text-lg font-bold text-primary hover:bg-primary hover:text-white transition-colors">
-                View Opportunities
-              </Link>
+              <MagneticButton>
+                <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-primary px-10 text-lg font-bold text-white overflow-hidden hover-glow">
+                  <div className="absolute inset-0 w-0 bg-accent transition-all duration-[250ms] ease-out group-hover:w-full" />
+                  <span className="relative flex items-center gap-3">
+                    Partner With Us <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </Link>
+              </MagneticButton>
+              <MagneticButton>
+                <Link href="/careers" className="group inline-flex h-16 items-center justify-center border-2 border-primary bg-transparent px-10 text-lg font-bold text-primary hover:bg-primary hover:text-white transition-colors">
+                  View Opportunities
+                </Link>
+              </MagneticButton>
             </div>
           </motion.div>
         </div>

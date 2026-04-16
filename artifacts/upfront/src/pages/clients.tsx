@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, ChevronRight, Cpu, HeartPulse, Landmark, Building, Microscope, Globe, Star } from "lucide-react";
+import { MagneticButton } from "@/components/ui/magnetic-button";
 
 const INDUSTRIES = [
   { name: "Technology", icon: Cpu, desc: "SaaS, AI/ML, E-commerce, and Deep Tech" },
@@ -59,13 +60,29 @@ const TESTIMONIALS = [
 ];
 
 export default function Clients() {
+  const { scrollY } = useScroll();
+  const heroBgY = useTransform(scrollY, [0, 1000], ["0%", "20%"]);
+  const handshakeY = useTransform(scrollY, [1500, 3000], [0, 100]);
+
   return (
     <div className="w-full bg-background overflow-hidden">
       
       {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center bg-[#020817] text-white pt-32 pb-24 clip-diagonal">
-        <div className="absolute inset-0 pattern-grid opacity-20" />
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[100px] mix-blend-screen pointer-events-none" />
+      <section className="relative min-h-[70vh] flex items-center bg-[#020817] text-white pt-32 pb-24 clip-diagonal overflow-hidden">
+        <motion.div 
+          className="absolute inset-0 z-0"
+          style={{ y: heroBgY }}
+        >
+          <img 
+            src="/images/partnership-handshake.png" 
+            alt="Handshake" 
+            className="w-full h-[120%] object-cover object-top opacity-30 grayscale mix-blend-screen"
+            style={{ filter: "contrast(1.1) saturate(0.9)" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#020817]/80 via-[#020817]/60 to-[#020817]" />
+        </motion.div>
+        
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/20 rounded-full blur-[100px] mix-blend-screen pointer-events-none z-0" />
 
         <div className="container mx-auto px-6 relative z-10 text-center">
           <motion.div
@@ -78,9 +95,9 @@ export default function Clients() {
           </motion.div>
 
           <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
+            initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="text-5xl md:text-7xl lg:text-[6rem] font-display leading-[1.1] tracking-tighter mb-8 max-w-5xl mx-auto"
           >
             <span className="font-light">Trusted by the world's </span>
@@ -104,7 +121,15 @@ export default function Clients() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="text-center mb-24 max-w-3xl mx-auto">
             <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">Sectors We Serve</h2>
-            <h3 className="text-4xl md:text-6xl font-display font-bold text-primary mb-8">Deep Industry Expertise.</h3>
+            <motion.h3 
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-6xl font-display font-bold text-primary mb-8"
+            >
+              Deep Industry Expertise.
+            </motion.h3>
             <p className="text-xl text-muted-foreground leading-relaxed">Our partners bring specialized, practitioner-level knowledge across key global sectors, ensuring deep market credibility.</p>
           </div>
 
@@ -112,10 +137,10 @@ export default function Clients() {
             {INDUSTRIES.map((industry, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
                 className="bg-secondary p-10 border border-border relative group hover-glow"
               >
                 <div className="absolute top-0 left-0 w-full h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
@@ -131,13 +156,21 @@ export default function Clients() {
       </section>
 
       {/* Case Studies */}
-      <section className="py-32 bg-[#020817] text-white relative clip-diagonal-reverse">
+      <section className="py-32 bg-[#020817] text-white relative clip-diagonal-reverse overflow-hidden">
         <div className="absolute inset-0 pattern-grid opacity-10" />
+        <div className="absolute inset-0">
+          <img 
+            src="/images/hero-bg-pattern.png" 
+            alt="Pattern" 
+            className="w-full h-full object-cover opacity-10 mix-blend-screen"
+          />
+        </div>
         <div className="container mx-auto px-6 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               viewport={{ once: true }}
               className="max-w-2xl"
             >
@@ -155,6 +188,7 @@ export default function Clients() {
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
                 viewport={{ once: true }}
                 className="bg-white/5 border border-white/10 p-10 md:p-16 relative overflow-hidden group"
               >
@@ -206,6 +240,7 @@ export default function Clients() {
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7 }}
               viewport={{ once: true }}
             >
               <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">The UpFront Guarantee</h2>
@@ -238,19 +273,24 @@ export default function Clients() {
               </div>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="relative aspect-[3/4] clip-diagonal"
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=80" 
-                alt="Corporate Partnership" 
-                className="w-full h-full object-cover grayscale opacity-90 mix-blend-multiply" 
-              />
-              <div className="absolute inset-0 bg-primary/20" />
-            </motion.div>
+            <div className="relative">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                viewport={{ once: true }}
+                className="relative aspect-[3/4] clip-diagonal overflow-hidden"
+              >
+                <motion.img 
+                  style={{ y: handshakeY }}
+                  src="/images/partnership-handshake.png" 
+                  alt="Corporate Partnership" 
+                  className="w-full h-[120%] object-cover grayscale opacity-90 mix-blend-multiply origin-top" 
+                  style={{ filter: "contrast(1.05) saturate(0.9)" }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent" />
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -274,17 +314,20 @@ export default function Clients() {
         <div className="absolute inset-0 pattern-dots opacity-20 mix-blend-multiply" />
         <div className="container mx-auto px-6 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             viewport={{ once: true }}
             className="max-w-3xl mx-auto"
           >
             <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-8">Ready to scale?</h2>
-            <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-white px-10 text-lg font-bold text-primary overflow-hidden shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] transition-all">
-              <span className="relative flex items-center gap-3">
-                Partner With Us <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
+            <MagneticButton>
+              <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-white px-10 text-lg font-bold text-primary overflow-hidden shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] transition-all">
+                <span className="relative flex items-center gap-3">
+                  Partner With Us <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            </MagneticButton>
           </motion.div>
         </div>
       </section>

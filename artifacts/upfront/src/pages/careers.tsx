@@ -1,10 +1,11 @@
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
-import { Search, MapPin, Briefcase, DollarSign, Building2, ChevronRight, CheckCircle2, Star, Zap, Users, Compass, Shield } from "lucide-react";
+import { Search, MapPin, Briefcase, DollarSign, Building2, ChevronRight, CheckCircle2, Star, Zap, Users, Compass, Shield, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { MagneticButton } from "@/components/ui/magnetic-button";
 
 const JOBS = [
   { id: "1", title: "Chief Technology Officer", company: "Series C Fintech", department: "Engineering", location: "New York, NY", type: "Full-time", salary: "$300k - $400k + Equity" },
@@ -26,6 +27,8 @@ export default function Careers() {
   const [searchTerm, setSearchTerm] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("all");
   const [locationFilter, setLocationFilter] = useState("all");
+  const { scrollY } = useScroll();
+  const heroBgY = useTransform(scrollY, [0, 1000], ["0%", "20%"]);
 
   const filteredJobs = useMemo(() => {
     return JOBS.filter(job => {
@@ -42,9 +45,21 @@ export default function Careers() {
     <div className="w-full bg-background overflow-hidden">
       
       {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center bg-[#020817] text-white pt-32 pb-24 clip-diagonal">
-        <div className="absolute inset-0 pattern-grid opacity-20" />
-        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-primary/40 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
+      <section className="relative min-h-[70vh] flex items-center bg-[#020817] text-white pt-32 pb-24 clip-diagonal overflow-hidden">
+        <motion.div 
+          className="absolute inset-0 z-0"
+          style={{ y: heroBgY }}
+        >
+          <img 
+            src="/images/careers-culture.png" 
+            alt="Careers" 
+            className="w-full h-[120%] object-cover object-center opacity-40 mix-blend-screen grayscale"
+            style={{ filter: "contrast(1.1) saturate(0.9)" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#020817]/80 via-[#020817]/60 to-[#020817]" />
+        </motion.div>
+        
+        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-primary/40 rounded-full blur-[120px] mix-blend-screen pointer-events-none z-0" />
 
         <div className="container mx-auto px-6 relative z-10 text-center">
           <motion.div
@@ -57,9 +72,9 @@ export default function Careers() {
           </motion.div>
 
           <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
+            initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="text-5xl md:text-7xl lg:text-[6rem] font-display leading-[1.1] tracking-tighter mb-8 max-w-5xl mx-auto"
           >
             <span className="font-light">Find your </span>
@@ -80,12 +95,14 @@ export default function Careers() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-white px-10 text-lg font-bold text-primary overflow-hidden hover-glow">
-              <div className="absolute inset-0 w-0 bg-accent transition-all duration-[250ms] ease-out group-hover:w-full" />
-              <span className="relative flex items-center gap-3 group-hover:text-white transition-colors">
-                Submit Confidential Resume <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
+            <MagneticButton>
+              <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-white px-10 text-lg font-bold text-primary overflow-hidden hover-glow">
+                <div className="absolute inset-0 w-0 bg-accent transition-all duration-[250ms] ease-out group-hover:w-full" />
+                <span className="relative flex items-center gap-3 group-hover:text-white transition-colors">
+                  Submit Confidential Resume <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            </MagneticButton>
           </motion.div>
         </div>
       </section>
@@ -96,7 +113,15 @@ export default function Careers() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="mb-20">
             <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">Join UpFront</h2>
-            <h3 className="text-4xl md:text-6xl font-display font-bold text-primary mb-6">Our own culture of excellence.</h3>
+            <motion.h3 
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-6xl font-display font-bold text-primary mb-6"
+            >
+              Our own culture of excellence.
+            </motion.h3>
             <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl">We are always looking for exceptional talent to join our internal team of partners, researchers, and associates.</p>
           </div>
 
@@ -109,10 +134,10 @@ export default function Careers() {
             ].map((pillar, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
                 className="bg-secondary p-10 border border-border group hover-glow relative overflow-hidden"
               >
                 <div className="absolute top-0 left-0 w-[2px] h-full bg-accent scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300" />
@@ -130,6 +155,13 @@ export default function Careers() {
       {/* Internal Benefits */}
       <section className="py-24 bg-primary text-white relative overflow-hidden clip-diagonal-reverse">
         <div className="absolute inset-0 pattern-grid opacity-10" />
+        <div className="absolute inset-0">
+          <img 
+            src="/images/hero-bg-pattern.png" 
+            alt="Pattern" 
+            className="w-full h-full object-cover opacity-10 mix-blend-screen"
+          />
+        </div>
         <div className="container mx-auto px-6 relative z-10">
           <div className="text-center mb-16 max-w-3xl mx-auto">
             <h3 className="text-3xl md:text-5xl font-display font-bold mb-6">World-class support.</h3>
@@ -168,7 +200,15 @@ export default function Careers() {
         <div className="container mx-auto px-6">
           <div className="mb-16 max-w-4xl">
             <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">Active Mandates</h2>
-            <h3 className="text-4xl md:text-6xl font-display font-bold text-primary mb-6">Current Executive Searches.</h3>
+            <motion.h3 
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-6xl font-display font-bold text-primary mb-6"
+            >
+              Current Executive Searches.
+            </motion.h3>
             <p className="text-xl text-muted-foreground leading-relaxed">A selection of our public executive searches. For highly confidential mandates, please submit your resume directly.</p>
           </div>
 
@@ -287,7 +327,15 @@ export default function Careers() {
         <div className="container mx-auto px-6">
           <div className="text-center mb-24 max-w-3xl mx-auto">
             <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">What to Expect</h2>
-            <h3 className="text-4xl md:text-5xl font-display font-bold text-primary">The candidate journey.</h3>
+            <motion.h3 
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-5xl font-display font-bold text-primary"
+            >
+              The candidate journey.
+            </motion.h3>
           </div>
           
           <div className="grid md:grid-cols-4 gap-8 relative">
@@ -301,10 +349,10 @@ export default function Careers() {
             ].map((item, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
                 className="relative z-10"
               >
                 <div className="w-16 h-16 bg-[#020817] text-white flex items-center justify-center font-display font-bold text-xl mb-8 mx-auto md:mx-0">

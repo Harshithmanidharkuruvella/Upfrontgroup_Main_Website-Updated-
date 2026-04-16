@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, ChevronRight, CheckCircle2, Building, Target, Globe, Award, Briefcase, Zap, Shield, HeartPulse, LineChart } from "lucide-react";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { MagneticButton } from "@/components/ui/magnetic-button";
 
 const TICKER_ITEMS = [
   "Goldman Sachs", "McKinsey", "Salesforce", "General Atlantic", 
@@ -58,43 +59,15 @@ const FAQS = [
   { q: "Do you offer guarantees on your executive placements?", a: "Yes. We stand behind our rigorous methodology with an industry-leading guarantee. Should an executive depart within the guarantee period (typically 12 months for C-suite), we will conduct a replacement search at no additional professional fee." }
 ];
 
-const TESTIMONIALS = [
-  {
-    quote: "UpFront didn't just fill a role; they fundamentally understood our culture and found a leader who transformed our engineering division in ways we hadn't imagined.",
-    author: "Sarah Jenkins",
-    role: "CEO",
-    company: "TechNova Solutions",
-    initials: "SJ",
-    rating: 5
-  },
-  {
-    quote: "The caliber of candidates presented was exceptional. They streamlined our executive search process, saving us months of time.",
-    author: "David Chen",
-    role: "VP Human Resources",
-    company: "GlobalCorp",
-    initials: "DC",
-    rating: 5
-  },
-  {
-    quote: "A true partnership. Their market intelligence and candidate assessment methodology is unmatched in the industry.",
-    author: "Elena Rodriguez",
-    role: "Founder",
-    company: "Venture Capital Partners",
-    initials: "ER",
-    rating: 5
-  }
-];
-
-// Counting hook for stats
-function useCountUp(end: number, duration: number = 1500) {
+function useCountUp(end: number, duration: number = 1500, start: boolean = false) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
+    if (!start) return;
     let startTimestamp: number | null = null;
     const step = (timestamp: number) => {
       if (!startTimestamp) startTimestamp = timestamp;
       const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      // easeOutQuart
       const easeProgress = 1 - Math.pow(1 - progress, 4);
       setCount(Math.floor(easeProgress * end));
       if (progress < 1) {
@@ -102,32 +75,54 @@ function useCountUp(end: number, duration: number = 1500) {
       }
     };
     window.requestAnimationFrame(step);
-  }, [end, duration]);
+  }, [end, duration, start]);
 
   return count;
 }
 
 const StatCounter = ({ end, suffix }: { end: number, suffix: string }) => {
-  const count = useCountUp(end);
-  return <>{count}{suffix}</>;
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const count = useCountUp(end, 2000, isInView);
+  
+  return (
+    <motion.span ref={ref} animate={{ opacity: isInView ? 1 : 0 }} initial={{ opacity: 0 }} transition={{ duration: 0.5 }}>
+      {count}{suffix}
+    </motion.span>
+  );
 };
 
 export default function Home() {
+  const { scrollY } = useScroll();
+  const heroBgY = useTransform(scrollY, [0, 1000], ["0%", "30%"]);
+  const heroTextY = useTransform(scrollY, [0, 1000], [0, 150]);
+  const heroCardY = useTransform(scrollY, [0, 1000], [0, -100]);
+  const skyscraperY = useTransform(scrollY, [1500, 3000], [0, 150]);
+
   return (
     <div className="w-full overflow-hidden bg-background">
       
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[100dvh] flex items-center bg-[#020817] text-white pt-24 pb-12 overflow-hidden clip-diagonal">
         {/* Animated grid/stars background */}
-        <div className="absolute inset-0 pattern-grid opacity-20" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#020817]/50 to-[#020817]" />
+        <motion.div 
+          className="absolute inset-0 z-0"
+          style={{ y: heroBgY }}
+        >
+          <img 
+            src="/images/hero-boardroom.png" 
+            alt="Boardroom" 
+            className="w-full h-[130%] object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/80" />
+        </motion.div>
         
         {/* Abstract glow */}
-        <div className="absolute top-1/4 right-1/4 w-[800px] h-[800px] bg-accent/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
+        <div className="absolute top-1/4 right-1/4 w-[800px] h-[800px] bg-accent/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none z-0" />
 
         <div className="container mx-auto px-6 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
           
-          <div className="lg:col-span-7">
+          <motion.div className="lg:col-span-7" style={{ y: heroTextY }}>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -164,24 +159,25 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="flex flex-col sm:flex-row gap-6"
             >
-              <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-accent px-10 text-lg font-bold text-white overflow-hidden hover-glow">
-                <div className="absolute inset-0 w-0 bg-white transition-all duration-[250ms] ease-out group-hover:w-full" />
-                <span className="relative flex items-center gap-3 group-hover:text-accent transition-colors">
-                  Start a Search <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
+              <MagneticButton>
+                <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-accent px-10 text-lg font-bold text-white overflow-hidden hover-glow">
+                  <div className="absolute inset-0 w-0 bg-white transition-all duration-[250ms] ease-out group-hover:w-full" />
+                  <span className="relative flex items-center gap-3 group-hover:text-accent transition-colors">
+                    Start a Search <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </Link>
+              </MagneticButton>
               <Link href="/services" className="group inline-flex h-16 items-center justify-center border border-white/20 bg-transparent px-10 text-lg font-bold text-white hover:bg-white/5 transition-colors">
                 Explore Services
               </Link>
             </motion.div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-5 relative hidden lg:block">
+          <div className="lg:col-span-5 relative hidden lg:block h-full min-h-[500px]">
             {/* Floating placement card */}
             <motion.div
-              animate={{ y: [-10, 10, -10] }}
-              transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-              className="absolute right-0 top-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-md border border-white/20 p-8 shadow-2xl w-[400px] z-20"
+              style={{ y: heroCardY }}
+              className="absolute right-0 top-1/3 bg-white/10 backdrop-blur-md border border-white/20 p-8 shadow-2xl w-[400px] z-20"
             >
               <div className="flex items-center justify-between mb-6 pb-6 border-b border-white/10">
                 <div className="text-xs font-bold text-accent tracking-widest uppercase">Recent Placement</div>
@@ -199,7 +195,7 @@ export default function Home() {
             <motion.div
               animate={{ y: [5, -5, 5] }}
               transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 1 }}
-              className="absolute -right-12 bottom-12 bg-white/5 backdrop-blur-sm border border-white/10 p-4 shadow-xl flex items-center gap-4 z-10"
+              className="absolute right-12 bottom-12 bg-white/5 backdrop-blur-sm border border-white/10 p-4 shadow-xl flex items-center gap-4 z-10"
             >
               <div className="w-12 h-12 bg-accent/20 flex items-center justify-center text-accent font-bold text-xl">21</div>
               <div className="text-sm font-medium text-white/80 leading-tight">Days to<br/>Shortlist</div>
@@ -208,7 +204,7 @@ export default function Home() {
             <motion.div
               animate={{ y: [-8, 8, -8] }}
               transition={{ repeat: Infinity, duration: 7, ease: "easeInOut", delay: 2 }}
-              className="absolute left-12 top-12 bg-white/5 backdrop-blur-sm border border-white/10 p-4 shadow-xl flex items-center gap-4 z-10"
+              className="absolute left-12 top-24 bg-white/5 backdrop-blur-sm border border-white/10 p-4 shadow-xl flex items-center gap-4 z-10"
             >
               <div className="w-12 h-12 bg-white/10 flex items-center justify-center text-white font-bold text-xl">98%</div>
               <div className="text-sm font-medium text-white/80 leading-tight">Retention<br/>Rate</div>
@@ -221,7 +217,6 @@ export default function Home() {
       {/* 2. CLIENTS TICKER */}
       <section className="bg-[#01040a] py-8 border-b border-white/5 overflow-hidden">
         <div className="flex whitespace-nowrap opacity-50 relative">
-          {/* Double the array for seamless looping */}
           <div className="animate-marquee inline-block">
             {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
               <span key={i} className="text-2xl font-display font-bold text-white mx-8 uppercase tracking-wider">
@@ -239,10 +234,10 @@ export default function Home() {
             {STATS.map((stat, i) => (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, margin: "-100px" }}
-                transition={{ delay: i * 0.1, duration: 0.6 }}
+                transition={{ delay: i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 className={`relative px-8 ${i !== STATS.length - 1 ? 'lg:border-r border-border' : ''}`}
               >
                 <div className="absolute top-0 left-8 w-12 h-[2px] bg-accent" />
@@ -260,7 +255,7 @@ export default function Home() {
       </section>
 
       {/* 4. WHY UPFRONT */}
-      <section className="py-32 bg-secondary relative">
+      <section className="py-32 bg-secondary relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/3 h-full pattern-dots opacity-5" />
         
         <div className="container mx-auto px-6 relative z-10">
@@ -275,8 +270,9 @@ export default function Home() {
               
               <div>
                 <motion.h2 
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                   viewport={{ once: true }}
                   className="text-4xl md:text-6xl font-display font-bold text-foreground mb-16"
                 >
@@ -295,8 +291,8 @@ export default function Home() {
                       key={i}
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.08, duration: 0.5 }}
                       viewport={{ once: true }}
-                      transition={{ delay: i * 0.1 }}
                       className="flex gap-6 group"
                     >
                       <span className="text-2xl font-display font-bold text-muted-foreground group-hover:text-accent transition-colors">0{i+1}</span>
@@ -311,15 +307,18 @@ export default function Home() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
                 viewport={{ once: true }}
-                className="relative aspect-[3/4] clip-diagonal-reverse"
+                className="relative aspect-[3/4] clip-diagonal-reverse overflow-hidden"
               >
-                <img 
-                  src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1000&q=80" 
-                  alt="Executive Setting" 
-                  className="w-full h-full object-cover grayscale opacity-90 mix-blend-multiply"
+                <motion.img 
+                  style={{ y: skyscraperY }}
+                  src="/images/skyscraper.png" 
+                  alt="Skyscraper" 
+                  className="w-full h-[120%] object-cover grayscale opacity-90 mix-blend-multiply origin-top transition-transform duration-700 hover:scale-105"
+                  style={{ filter: "contrast(1.05) saturate(0.9)" }}
                 />
-                <div className="absolute inset-0 bg-primary/10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent" />
               </motion.div>
             </div>
             
@@ -327,13 +326,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. SERVICES */}
+      {/* 5. SERVICES (HORIZONTAL SCROLL DESKTOP) */}
       <section className="py-32 bg-white">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               viewport={{ once: true }}
               className="max-w-2xl"
             >
@@ -345,16 +345,15 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="flex overflow-x-auto pb-12 -mx-6 px-6 snap-x snap-mandatory gap-6 hide-scrollbar">
             {SERVICES.map((service, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                whileHover={{ y: -8, boxShadow: "0 20px 40px -15px rgba(255, 107, 53, 0.15)" }}
-                className="bg-[#f8fafc] border border-border p-10 relative overflow-hidden group cursor-pointer transition-all duration-300"
+                className="snap-start flex-none w-[85vw] md:w-[380px] bg-[#f8fafc] border border-border p-10 relative overflow-hidden group cursor-pointer hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(255,107,53,0.15)] transition-all duration-300"
               >
                 <div className="absolute top-0 left-0 w-full h-[2px] bg-border group-hover:bg-accent transition-colors duration-300" />
                 
@@ -368,11 +367,9 @@ export default function Home() {
                 <h3 className="text-2xl font-display font-bold text-foreground mb-6">{service.title}</h3>
                 
                 <div className="overflow-hidden">
-                  <motion.p 
-                    className="text-muted-foreground leading-relaxed text-sm"
-                  >
+                  <p className="text-muted-foreground leading-relaxed text-sm">
                     {service.desc}
-                  </motion.p>
+                  </p>
                 </div>
                 
                 <div className="mt-8 flex items-center text-sm font-bold text-primary group-hover:text-accent transition-colors">
@@ -390,8 +387,9 @@ export default function Home() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="text-center mb-24">
             <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               viewport={{ once: true }}
               className="text-4xl md:text-6xl font-display font-bold mb-6"
             >
@@ -407,10 +405,10 @@ export default function Home() {
               {PROCESS.map((step, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.08, duration: 0.5 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 }}
                   className="bg-[#020817] border border-white/10 p-8 hover:bg-white/5 transition-colors relative group"
                 >
                   <div className="absolute -top-3 -right-3 text-4xl font-display font-black text-white/5">{step.step}</div>
@@ -466,159 +464,64 @@ export default function Home() {
               
               <div className="space-y-8 mb-12">
                 <div>
-                  <div className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">Role Placed</div>
-                  <div className="text-2xl font-display font-bold text-primary">VP of Product</div>
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">The Challenge</div>
-                  <p className="text-foreground leading-relaxed">Needed a visionary product leader to pivot the company from a B2C model to an enterprise B2B SaaS platform ahead of a critical funding round.</p>
+                  <div className="text-xs font-bold text-accent uppercase tracking-widest mb-2">The Mandate</div>
+                  <p className="text-muted-foreground font-medium">Head of Product to rebuild the platform and scale the engineering team post-Series B.</p>
                 </div>
                 <div className="grid grid-cols-2 gap-8">
                   <div>
-                    <div className="text-3xl font-display font-black text-accent mb-1">21</div>
-                    <div className="text-sm font-medium text-muted-foreground">Days to Shortlist</div>
+                    <div className="text-xs font-bold text-accent uppercase tracking-widest mb-2">Timeline</div>
+                    <p className="text-xl font-display font-bold text-foreground">21 Days</p>
                   </div>
                   <div>
-                    <div className="text-3xl font-display font-black text-accent mb-1">100%</div>
-                    <div className="text-sm font-medium text-muted-foreground">Executive Retention</div>
+                    <div className="text-xs font-bold text-accent uppercase tracking-widest mb-2">Result</div>
+                    <p className="text-xl font-display font-bold text-foreground">100% Retention</p>
                   </div>
                 </div>
               </div>
               
               <Link href="/clients" className="inline-flex items-center font-bold text-primary hover:text-accent transition-colors link-underline pb-1">
-                Read full case study
+                View all case studies
               </Link>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 8. TESTIMONIALS */}
-      <section className="py-32 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="mb-20">
+      {/* 8. FAQS */}
+      <section className="py-32 bg-white relative">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="text-center mb-20">
             <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               viewport={{ once: true }}
-              className="text-4xl md:text-6xl font-display font-bold text-primary"
+              className="text-4xl md:text-5xl font-display font-bold text-primary mb-6"
             >
-              Reputation.
+              Frequently Asked Questions.
             </motion.h2>
           </div>
-
-          <div className="grid lg:grid-cols-3 gap-6">
-            {/* Large Feature Card */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-2 bg-[#020817] text-white p-12 md:p-16 flex flex-col justify-between hover-glow"
-            >
-              <div className="mb-12 text-accent">
-                {Array(5).fill(0).map((_,i) => <span key={i} className="text-2xl mr-1">★</span>)}
-              </div>
-              <p className="text-2xl md:text-3xl font-light leading-relaxed mb-16">
-                "{TESTIMONIALS[0].quote}"
-              </p>
-              <div className="flex items-center gap-6 mt-auto">
-                <div className="w-16 h-16 bg-white/10 flex items-center justify-center font-display font-bold text-xl">
-                  {TESTIMONIALS[0].initials}
-                </div>
-                <div>
-                  <div className="font-display font-bold text-xl">{TESTIMONIALS[0].author}</div>
-                  <div className="text-white/50">{TESTIMONIALS[0].role}, {TESTIMONIALS[0].company}</div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Stacked Cards */}
-            <div className="flex flex-col gap-6">
-              {TESTIMONIALS.slice(1).map((t, i) => (
-                <motion.div 
-                  key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 + (i * 0.1) }}
-                  className="bg-secondary p-10 flex-1 flex flex-col justify-between hover-glow"
-                >
-                  <p className="text-lg text-foreground font-medium leading-relaxed mb-8">
-                    "{t.quote}"
-                  </p>
-                  <div className="flex items-center gap-4 mt-auto">
-                    <div className="w-12 h-12 bg-primary/10 text-primary flex items-center justify-center font-display font-bold">
-                      {t.initials}
-                    </div>
-                    <div>
-                      <div className="font-display font-bold text-primary">{t.author}</div>
-                      <div className="text-sm text-muted-foreground">{t.company}</div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. FAQ */}
-      <section className="py-32 bg-secondary/50">
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-12 gap-16">
-            <div className="lg:col-span-4">
-              <motion.h2 
+          
+          <Accordion type="single" collapsible className="w-full">
+            {FAQS.map((faq, i) => (
+              <motion.div
+                key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
                 viewport={{ once: true }}
-                className="text-4xl md:text-6xl font-display font-bold text-primary sticky top-32"
               >
-                Questions.
-              </motion.h2>
-            </div>
-            
-            <div className="lg:col-span-8">
-              <Accordion type="single" collapsible className="w-full">
-                {FAQS.map((faq, i) => (
-                  <AccordionItem key={i} value={`item-${i}`} className="border-b border-border py-2 data-[state=open]:border-accent transition-colors">
-                    <AccordionTrigger className="text-left text-xl md:text-2xl font-display font-bold text-foreground hover:text-accent hover:no-underline py-6">
-                      {faq.q}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-lg text-muted-foreground leading-relaxed pb-8">
-                      {faq.a}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. CTA SECTION */}
-      <section className="py-40 bg-[#020817] text-white relative overflow-hidden clip-diagonal text-center">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-accent/30 rounded-full blur-[100px] translate-x-1/3 -translate-y-1/3 mix-blend-screen" />
-        
-        <div className="container mx-auto px-6 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="max-w-4xl mx-auto"
-          >
-            <h2 className="text-5xl md:text-7xl font-display font-bold mb-8 leading-tight tracking-tighter">
-              The Right Leader <br/><span className="text-accent italic font-light">Changes Everything.</span>
-            </h2>
-            <p className="text-2xl text-white/60 font-light mb-16 max-w-2xl mx-auto">
-              Initiate a confidential conversation with our partnership team to discuss your executive hiring mandates.
-            </p>
-            <Link href="/contact" className="group relative inline-flex h-20 items-center justify-center bg-accent px-12 text-xl font-bold text-white overflow-hidden hover-glow shadow-[0_0_40px_rgba(255,107,53,0.3)]">
-              <div className="absolute inset-0 w-0 bg-white transition-all duration-[250ms] ease-out group-hover:w-full" />
-              <span className="relative flex items-center gap-3 group-hover:text-accent transition-colors">
-                Start a Search <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
-              </span>
-            </Link>
-          </motion.div>
+                <AccordionItem value={`item-${i}`} className="border-b border-border py-2">
+                  <AccordionTrigger className="text-left text-lg md:text-xl font-display font-bold hover:no-underline hover:text-accent transition-colors">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground text-base leading-relaxed pt-4 pb-6">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              </motion.div>
+            ))}
+          </Accordion>
         </div>
       </section>
 

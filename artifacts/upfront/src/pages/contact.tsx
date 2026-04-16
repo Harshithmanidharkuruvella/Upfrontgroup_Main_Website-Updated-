@@ -10,6 +10,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { MagneticButton } from "@/components/ui/magnetic-button";
 
 const contactSchema = z.object({
   firstName: z.string().min(2, "First name is required"),
@@ -82,8 +83,15 @@ export default function Contact() {
         
         {/* Left: Dramatic Dark Panel */}
         <div className="bg-[#020817] text-white p-12 md:p-24 flex flex-col justify-center relative overflow-hidden clip-diagonal lg:clip-none pb-32 lg:pb-24">
-          <div className="absolute inset-0 pattern-grid opacity-10" />
-          <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-accent/20 rounded-full blur-[100px] mix-blend-screen pointer-events-none" />
+          <div className="absolute inset-0">
+            <img 
+              src="/images/hero-bg-pattern.png" 
+              alt="Pattern" 
+              className="w-full h-full object-cover opacity-10 mix-blend-screen"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#020817] to-transparent" />
+          </div>
+          <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-accent/20 rounded-full blur-[100px] mix-blend-screen pointer-events-none z-0" />
           
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
@@ -96,9 +104,14 @@ export default function Contact() {
               <span className="text-sm font-medium tracking-wide uppercase text-white/80">Global Reach</span>
             </div>
 
-            <h1 className="text-6xl md:text-8xl font-display font-bold leading-none tracking-tighter mb-8">
+            <motion.h1 
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="text-6xl md:text-8xl font-display font-bold leading-none tracking-tighter mb-8"
+            >
               Let's <br/><span className="text-accent italic font-light">Talk.</span>
-            </h1>
+            </motion.h1>
             
             <p className="text-xl text-white/60 font-light leading-relaxed mb-16 max-w-md">
               Initiate a confidential conversation with our partnership team regarding your executive mandate or career trajectory.
@@ -270,20 +283,22 @@ export default function Contact() {
                         )}
                       />
 
-                      <Button 
-                        type="submit" 
-                        className="w-full h-16 bg-primary text-white font-bold text-lg hover:bg-accent transition-colors rounded-none group relative overflow-hidden"
-                        disabled={form.formState.isSubmitting}
-                      >
-                        <div className="absolute inset-0 w-0 bg-accent transition-all duration-[250ms] ease-out group-hover:w-full" />
-                        <span className="relative flex items-center justify-center gap-3">
-                          {form.formState.isSubmitting ? (
-                            "Transmitting..."
-                          ) : (
-                            <>Submit Inquiry <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" /></>
-                          )}
-                        </span>
-                      </Button>
+                      <MagneticButton className="w-full">
+                        <Button 
+                          type="submit" 
+                          className="w-full h-16 bg-primary text-white font-bold text-lg hover:bg-accent transition-colors rounded-none group relative overflow-hidden"
+                          disabled={form.formState.isSubmitting}
+                        >
+                          <div className="absolute inset-0 w-0 bg-accent transition-all duration-[250ms] ease-out group-hover:w-full" />
+                          <span className="relative flex items-center justify-center gap-3">
+                            {form.formState.isSubmitting ? (
+                              "Transmitting..."
+                            ) : (
+                              <>Submit Inquiry <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" /></>
+                            )}
+                          </span>
+                        </Button>
+                      </MagneticButton>
                     </form>
                   </Form>
                 </motion.div>
@@ -298,17 +313,25 @@ export default function Contact() {
         <div className="container mx-auto px-6">
           <div className="text-center mb-20 max-w-3xl mx-auto">
             <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">Our Presence</h2>
-            <h3 className="text-4xl md:text-5xl font-display font-bold text-primary">Global Offices.</h3>
+            <motion.h3 
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-5xl font-display font-bold text-primary"
+            >
+              Global Offices.
+            </motion.h3>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {LOCATIONS.map((loc, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
                 className="bg-white p-10 border border-border group hover-glow relative overflow-hidden"
               >
                 <div className="absolute top-0 left-0 w-full h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />

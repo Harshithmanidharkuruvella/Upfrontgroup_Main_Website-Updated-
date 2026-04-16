@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Linkedin, Twitter, Instagram, ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import { MagneticButton } from "@/components/ui/magnetic-button";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { scrollYProgress } = useScroll();
@@ -75,12 +76,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="hidden md:flex items-center gap-6">
-            <Link href="/contact" className="group relative inline-flex h-12 items-center justify-center bg-primary px-8 text-sm font-bold text-primary-foreground overflow-hidden hover-glow">
-              <div className="absolute inset-0 w-0 bg-accent transition-all duration-[250ms] ease-out group-hover:w-full" />
-              <span className="relative flex items-center gap-2">
-                Partner With Us <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
+            <MagneticButton>
+              <Link href="/contact" className="group relative inline-flex h-12 items-center justify-center bg-primary px-8 text-sm font-bold text-primary-foreground overflow-hidden hover-glow">
+                <div className="absolute inset-0 w-0 bg-accent transition-all duration-[250ms] ease-out group-hover:w-full" />
+                <span className="relative flex items-center gap-2">
+                  Partner With Us <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            </MagneticButton>
           </div>
 
           <button
@@ -138,7 +141,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#020817] text-white pt-32 pb-12 relative overflow-hidden">
+      <footer className="bg-[#020817] text-white pt-32 pb-12 relative overflow-hidden border-t-2 border-accent">
+        {/* Subtle animated gradient */}
+        <div className="absolute -bottom-1/2 -left-1/4 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,_var(--color-accent)_0%,_transparent_70%)] opacity-20 blur-3xl pointer-events-none mix-blend-screen" />
+        
         {/* Subtle grid background */}
         <div className="absolute inset-0 pattern-grid opacity-10 pointer-events-none"></div>
         
@@ -193,7 +199,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <input 
                   type="email" 
                   placeholder="Corporate Email" 
-                  className="w-full bg-white/5 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-accent transition-colors"
+                  className="w-full bg-white/5 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-accent focus:shadow-[0_0_15px_rgba(255,107,53,0.3)] transition-all"
                 />
                 <button className="w-full bg-white text-primary font-bold py-3 hover:bg-accent hover:text-white transition-colors uppercase tracking-wider text-sm">
                   Subscribe

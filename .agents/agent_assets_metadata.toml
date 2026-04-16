@@ -24,3 +24,51 @@ id = "3RAz-eBg11UgaT2TfwJzt"
 uri = "file://artifacts/upfront/public/images/handshake.png"
 type = "image"
 title = "Corporate handshake"
+
+[[generated]]
+id = "IOBQkhBYTtUqhVeA8duV-"
+uri = "file://artifacts/upfront/public/images/hero-boardroom.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "6wRj8lDMzX6_zIv5cEl8M"
+uri = "file://artifacts/upfront/public/images/partnership-handshake.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "gvNhtr2Q1E9yLc5myD-Gr"
+uri = "file://artifacts/upfront/public/images/executive-leader.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "REwussOY6TSyPK7PZFsbe"
+uri = "file://artifacts/upfront/public/images/team-meeting.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "86FK6nEkuUmbutzpBibfE"
+uri = "file://artifacts/upfront/public/images/hero-bg-pattern.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "9IX1t5qrN3i6MoWKmJiAz"
+uri = "file://artifacts/upfront/public/images/skyscraper.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "w03toGqyaZDO-YpnK2MNw"
+uri = "file://artifacts/upfront/public/images/interview-scene.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "jBFryQ2pdmuv9pX5teFo6"
+uri = "file://artifacts/upfront/public/images/careers-culture.png"
+type = "image"
+title = "generated_image"
