@@ -1,0 +1,901 @@
+openapi: 3.0.0
+info:
+  title: UpFront API
+  version: 1.0.0
+  description: API for UpFront company informational website with admin panel
+
+servers:
+  - url: /api
+    description: API server
+
+paths:
+  # Jobs endpoints
+  /jobs:
+    get:
+      summary: Get all active jobs
+      tags: [Jobs]
+      responses:
+        '200':
+          description: List of active jobs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Job'
+    post:
+      summary: Create a new job (Admin only)
+      tags: [Jobs]
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewJob'
+      responses:
+        '201':
+          description: Job created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+
+  /jobs/{id}:
+    get:
+      summary: Get job by ID
+      tags: [Jobs]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Job details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+    put:
+      summary: Update job (Admin only)
+      tags: [Jobs]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateJob'
+      responses:
+        '200':
+          description: Job updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+    delete:
+      summary: Delete job (Admin only)
+      tags: [Jobs]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Job deleted
+
+  # Applications endpoints
+  /applications:
+    post:
+      summary: Submit job application
+      tags: [Applications]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NewApplication'
+      responses:
+        '201':
+          description: Application submitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Application'
+
+  /admin/applications:
+    get:
+      summary: Get all applications (Admin only)
+      tags: [Applications]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: jobId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Application'
+
+  /admin/applications/{id}:
+    get:
+      summary: Get application by ID (Admin only)
+      tags: [Applications]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Application details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Application'
+
+  # Clients endpoints
+  /clients:
+    get:
+      summary: Get all clients
+      tags: [Clients]
+      responses:
+        '200':
+          description: List of clients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Client'
+    post:
+      summary: Create client (Admin only)
+      tags: [Clients]
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewClient'
+      responses:
+        '201':
+          description: Client created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+
+  /clients/{id}:
+    put:
+      summary: Update client (Admin only)
+      tags: [Clients]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateClient'
+      responses:
+        '200':
+          description: Client updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+    delete:
+      summary: Delete client (Admin only)
+      tags: [Clients]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Client deleted
+
+  # Testimonials endpoints
+  /testimonials:
+    get:
+      summary: Get all testimonials
+      tags: [Testimonials]
+      responses:
+        '200':
+          description: List of testimonials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Testimonial'
+    post:
+      summary: Create testimonial (Admin only)
+      tags: [Testimonials]
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewTestimonial'
+      responses:
+        '201':
+          description: Testimonial created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+
+  /testimonials/{id}:
+    put:
+      summary: Update testimonial (Admin only)
+      tags: [Testimonials]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTestimonial'
+      responses:
+        '200':
+          description: Testimonial updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+    delete:
+      summary: Delete testimonial (Admin only)
+      tags: [Testimonials]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Testimonial deleted
+
+  # FAQs endpoints
+  /faqs:
+    get:
+      summary: Get all FAQs
+      tags: [FAQs]
+      responses:
+        '200':
+          description: List of FAQs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FAQ'
+    post:
+      summary: Create FAQ (Admin only)
+      tags: [FAQs]
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewFAQ'
+      responses:
+        '201':
+          description: FAQ created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FAQ'
+
+  /faqs/{id}:
+    put:
+      summary: Update FAQ (Admin only)
+      tags: [FAQs]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFAQ'
+      responses:
+        '200':
+          description: FAQ updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FAQ'
+    delete:
+      summary: Delete FAQ (Admin only)
+      tags: [FAQs]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: FAQ deleted
+
+  # Content endpoints
+  /content:
+    get:
+      summary: Get all content
+      tags: [Content]
+      responses:
+        '200':
+          description: List of content
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Content'
+
+  /content/{key}:
+    get:
+      summary: Get content by key
+      tags: [Content]
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Content details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+    put:
+      summary: Update content (Admin only)
+      tags: [Content]
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateContent'
+      responses:
+        '200':
+          description: Content updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+
+  # Contact endpoints
+  /contact:
+    post:
+      summary: Submit contact form
+      tags: [Contact]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewContact'
+      responses:
+        '201':
+          description: Contact form submitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact'
+
+  /admin/contacts:
+    get:
+      summary: Get all contact submissions (Admin only)
+      tags: [Contact]
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: List of contacts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Contact'
+
+  # Auth endpoints
+  /auth/google:
+    get:
+      summary: Initiate Google OAuth
+      tags: [Auth]
+      responses:
+        '302':
+          description: Redirect to Google OAuth
+
+  /auth/google/callback:
+    get:
+      summary: Google OAuth callback
+      tags: [Auth]
+      responses:
+        '302':
+          description: Redirect to admin dashboard
+
+  /auth/me:
+    get:
+      summary: Get current admin user
+      tags: [Auth]
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Current admin user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Admin'
+
+  /auth/logout:
+    post:
+      summary: Logout
+      tags: [Auth]
+      security:
+        - cookieAuth: []
+      responses:
+        '204':
+          description: Logged out
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: session
+
+  schemas:
+    Job:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        department:
+          type: string
+        location:
+          type: string
+        type:
+          type: string
+        description:
+          type: string
+        requirements:
+          type: string
+        responsibilities:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    NewJob:
+      type: object
+      required:
+        - title
+        - department
+        - location
+        - type
+        - description
+        - requirements
+        - responsibilities
+      properties:
+        title:
+          type: string
+        department:
+          type: string
+        location:
+          type: string
+        type:
+          type: string
+        description:
+          type: string
+        requirements:
+          type: string
+        responsibilities:
+          type: string
+        isActive:
+          type: boolean
+          default: true
+
+    UpdateJob:
+      type: object
+      properties:
+        title:
+          type: string
+        department:
+          type: string
+        location:
+          type: string
+        type:
+          type: string
+        description:
+          type: string
+        requirements:
+          type: string
+        responsibilities:
+          type: string
+        isActive:
+          type: boolean
+
+    Application:
+      type: object
+      properties:
+        id:
+          type: string
+        jobId:
+          type: string
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        resumeUrl:
+          type: string
+        coverLetter:
+          type: string
+        linkedinUrl:
+          type: string
+        portfolioUrl:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    NewApplication:
+      type: object
+      required:
+        - jobId
+        - fullName
+        - email
+        - phone
+        - resume
+      properties:
+        jobId:
+          type: string
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        resume:
+          type: string
+          format: binary
+        coverLetter:
+          type: string
+        linkedinUrl:
+          type: string
+        portfolioUrl:
+          type: string
+
+    Client:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        logoUrl:
+          type: string
+        description:
+          type: string
+        projectDescription:
+          type: string
+        industry:
+          type: string
+        order:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    NewClient:
+      type: object
+      required:
+        - name
+        - logoUrl
+      properties:
+        name:
+          type: string
+        logoUrl:
+          type: string
+        description:
+          type: string
+        projectDescription:
+          type: string
+        industry:
+          type: string
+        order:
+          type: integer
+
+    UpdateClient:
+      type: object
+      properties:
+        name:
+          type: string
+        logoUrl:
+          type: string
+        description:
+          type: string
+        projectDescription:
+          type: string
+        industry:
+          type: string
+        order:
+          type: integer
+
+    Testimonial:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+        company:
+          type: string
+        content:
+          type: string
+        rating:
+          type: integer
+        avatarUrl:
+          type: string
+        order:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    NewTestimonial:
+      type: object
+      required:
+        - name
+        - role
+        - content
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+        company:
+          type: string
+        content:
+          type: string
+        rating:
+          type: integer
+        avatarUrl:
+          type: string
+        order:
+          type: integer
+
+    UpdateTestimonial:
+      type: object
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+        company:
+          type: string
+        content:
+          type: string
+        rating:
+          type: integer
+        avatarUrl:
+          type: string
+        order:
+          type: integer
+
+    FAQ:
+      type: object
+      properties:
+        id:
+          type: string
+        question:
+          type: string
+        answer:
+          type: string
+        category:
+          type: string
+        order:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    NewFAQ:
+      type: object
+      required:
+        - question
+        - answer
+      properties:
+        question:
+          type: string
+        answer:
+          type: string
+        category:
+          type: string
+        order:
+          type: integer
+
+    UpdateFAQ:
+      type: object
+      properties:
+        question:
+          type: string
+        answer:
+          type: string
+        category:
+          type: string
+        order:
+          type: integer
+
+    Content:
+      type: object
+      properties:
+        id:
+          type: string
+        key:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+
+    UpdateContent:
+      type: object
+      required:
+        - content
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+
+    Contact:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    NewContact:
+      type: object
+      required:
+        - name
+        - email
+        - subject
+        - message
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+
+    Admin:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        name:
+          type: string
+        avatarUrl:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        lastLoginAt:
+          type: string
+          format: date-time
