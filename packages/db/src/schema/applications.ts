@@ -1,9 +1,10 @@
-import { pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { sql } from "drizzle-orm";
 import { jobs } from "./jobs";
 
-export const applications = pgTable("applications", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  jobId: uuid("job_id").notNull().references(() => jobs.id, { onDelete: "cascade" }),
+export const applications = sqliteTable("applications", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  jobId: text("job_id").notNull().references(() => jobs.id, { onDelete: "cascade" }),
   fullName: text("full_name").notNull(),
   email: text("email").notNull(),
   phone: text("phone").notNull(),
@@ -11,7 +12,7 @@ export const applications = pgTable("applications", {
   coverLetter: text("cover_letter"),
   linkedinUrl: text("linkedin_url"),
   portfolioUrl: text("portfolio_url"),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
+  createdAt: text("created_at").notNull().default(sql`(datetime('now'))`),
 });
 
 export type Application = typeof applications.$inferSelect;

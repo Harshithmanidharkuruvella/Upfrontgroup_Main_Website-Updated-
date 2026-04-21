@@ -1,11 +1,12 @@
-import { pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { sql } from "drizzle-orm";
 
-export const content = pgTable("content", {
-  id: uuid("id").primaryKey().defaultRandom(),
+export const content = sqliteTable("content", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   key: text("key").notNull().unique(), // e.g., 'about_mission', 'about_vision', 'services_intro'
   title: text("title"),
   content: text("content").notNull(),
-  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  updatedAt: text("updated_at").notNull().default(sql`(datetime('now'))`),
 });
 
 export type Content = typeof content.$inferSelect;
