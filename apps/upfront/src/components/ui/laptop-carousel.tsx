@@ -50,8 +50,11 @@ export function LaptopCarousel({ services }: { services: ServiceSlide[] }) {
     offset: ["start end", "center center"]
   });
   
-  // Rotate lid from 95deg (closed, flat on keyboard) to -15deg (open, tilted back)
-  const lidRotateX = useTransform(scrollYProgress, [0, 1], [95, -15], { clamp: true });
+  // Closed = -95 (lid flat on keyboard) → Open = 5 (screen facing viewer)
+  const lidRotateX = useTransform(scrollYProgress, [0, 0.7, 1], [-95, -5, 5], { clamp: true });
+  // Swap faces: screen hidden when closed, visible when open
+  const screenOpacity = useTransform(scrollYProgress, [0, 0.3, 0.5], [0, 0, 1], { clamp: true });
+  const outerLidOpacity = useTransform(scrollYProgress, [0, 0.3, 0.5], [1, 1, 0], { clamp: true });
 
   const handlePrev = () => {
     setIsManuallyInteracted(true);
@@ -86,12 +89,9 @@ export function LaptopCarousel({ services }: { services: ServiceSlide[] }) {
         }}
       >
         {/* Front Face (Screen side) */}
-        <div
+        <motion.div
           className="relative w-full"
-          style={{ 
-            backfaceVisibility: "hidden", 
-            WebkitBackfaceVisibility: "hidden" 
-          }}
+          style={{ opacity: screenOpacity }}
         >
           <div className="relative bg-[#1a1a1a] rounded-t-2xl md:rounded-t-3xl p-[6px] md:p-[10px] pb-0 shadow-[0_-10px_60px_rgba(0,0,0,0.3)]">
             {/* Camera */}
@@ -193,16 +193,12 @@ export function LaptopCarousel({ services }: { services: ServiceSlide[] }) {
             </div>
           </div>
           <div className="bg-[#1a1a1a] h-[4px] md:h-[6px]" />
-        </div>
+        </motion.div>
 
         {/* Back Face (Outer Lid cover) */}
-        <div 
+        <motion.div
           className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#1a1a1a] via-[#151515] to-[#0f0f0f] rounded-t-2xl md:rounded-t-3xl border border-[#2a2a2a] flex flex-col items-center justify-center shadow-[0_10px_40px_rgba(0,0,0,0.6)]"
-          style={{ 
-            backfaceVisibility: "hidden", 
-            WebkitBackfaceVisibility: "hidden",
-            transform: "rotateY(180deg)" 
-          }}
+          style={{ opacity: outerLidOpacity }}
         >
           {/* Top accent border / camera notch outline */}
           <div className="absolute top-0 left-0 w-full h-[6px] bg-[#222] rounded-t-2xl md:rounded-t-3xl" />
@@ -224,7 +220,7 @@ export function LaptopCarousel({ services }: { services: ServiceSlide[] }) {
 
           {/* Premium reflection gloss overlay */}
           <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-transparent rounded-t-2xl md:rounded-t-3xl pointer-events-none" />
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* Laptop Base */}
