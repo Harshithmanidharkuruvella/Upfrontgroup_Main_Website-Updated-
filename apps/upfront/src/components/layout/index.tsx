@@ -175,7 +175,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="absolute inset-0 pattern-grid opacity-10 pointer-events-none"></div>
         
         <div className="container mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-24">
             
             {/* Brand Column */}
             <div className="lg:col-span-2">
@@ -215,23 +215,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <li><Link href="/contact" className="text-white/60 hover:text-white transition-colors flex items-center gap-2 group"><ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Contact</Link></li>
               </ul>
             </div>
-            
-            {/* Newsletter Column */}
-            <div>
-              <h4 className="font-display font-bold text-xl mb-8">Insights</h4>
-              <p className="text-white/60 text-sm mb-6">Subscribe to our newsletter for executive insights and market intelligence.</p>
-              <form className="flex flex-col gap-3" onSubmit={(e) => e.preventDefault()}>
-                <input 
-                  type="email" 
-                  placeholder="Corporate Email" 
-                  className="w-full bg-white/5 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-accent focus:shadow-[0_0_15px_rgba(255,107,53,0.3)] transition-all"
-                />
-                <button className="w-full bg-white text-primary font-bold py-3 hover:bg-accent hover:text-white transition-colors uppercase tracking-wider text-sm">
-                  Subscribe
-                </button>
-              </form>
-            </div>
-            
           </div>
           
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
