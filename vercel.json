@@ -5,7 +5,7 @@
       "src": "apps/upfront/package.json",
       "use": "@vercel/static-build",
       "config": {
-        "distDir": "dist/public"
+        "distDir": "dist"
       }
     },
     {
@@ -28,5 +28,6 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "outputDirectory": "apps/upfront/dist"
 }
