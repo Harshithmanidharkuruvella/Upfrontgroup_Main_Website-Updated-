@@ -6,7 +6,7 @@ A modern, full-stack company website with an admin panel for managing content, j
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## 🚀 Project Overview
-
+    
 **Project Name:** UpFront  
 **Website Type:** Company Informational Website  
 **Description:** A website to showcase company details, services, and recruitment, with an admin panel to manage content and job postings.
