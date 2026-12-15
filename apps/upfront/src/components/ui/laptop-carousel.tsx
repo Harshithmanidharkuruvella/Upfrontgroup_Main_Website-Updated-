@@ -47,14 +47,15 @@ export function LaptopCarousel({ services }: { services: ServiceSlide[] }) {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "center center"]
+    // Run only while the hinge is on screen, so the whole opening is visible
+    offset: ["center 75%", "center 40%"]
   });
   
-  // Closed = -95 (lid flat on keyboard) → Open = 5 (screen facing viewer)
-  const lidRotateX = useTransform(scrollYProgress, [0, 0.7, 1], [-95, -5, 5], { clamp: true });
-  // Swap faces: screen hidden when closed, visible when open
-  const screenOpacity = useTransform(scrollYProgress, [0, 0.3, 0.5], [0, 0, 1], { clamp: true });
-  const outerLidOpacity = useTransform(scrollYProgress, [0, 0.3, 0.5], [1, 1, 0], { clamp: true });
+  // Closed = -90 (lid flat on the base) → Open = 0 (lid upright), rising bottom to top
+  const lidRotateX = useTransform(scrollYProgress, [0, 1], [-90, 0], { clamp: true });
+  // Swap faces: outer cover while closed, screen as the lid lifts
+  const screenOpacity = useTransform(scrollYProgress, [0.15, 0.4], [0, 1], { clamp: true });
+  const outerLidOpacity = useTransform(scrollYProgress, [0.15, 0.4], [1, 0], { clamp: true });
 
   const handlePrev = () => {
     setIsManuallyInteracted(true);
