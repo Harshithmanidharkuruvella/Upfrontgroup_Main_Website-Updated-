@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Briefcase, LineChart, Target, Globe, ArrowRight, CheckCircle2, ChevronRight, Zap, Shield, Award, Code, Megaphone, Palette, Users, Scale } from "lucide-react";
 import { MagneticButton } from "@/components/ui/magnetic-button";
+import { CardDeal, type DealCard } from "@/components/ui/card-deal";
+import Velaris from "@/components/ui/velaris";
 
 const SERVICES = [
   {
@@ -86,23 +88,40 @@ const SERVICES = [
   }
 ];
 
+// Cards in the deal: the services, with Investment Support as the fourth card.
+const DEAL_ITEMS = [
+  ...SERVICES.slice(0, 3),
+  { id: "investment-support", title: "Investment Support", subtitle: "Fundraising & Capital Access" },
+  ...SERVICES.slice(3),
+];
+
 export default function Services() {
   return (
-    <div className="w-full bg-background overflow-hidden">
+    <div className="w-full bg-black overflow-clip">
       
       {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center bg-[#0a1f2e] text-white pt-32 pb-24 clip-diagonal">
-        <div className="absolute inset-0 pattern-grid opacity-20" />
-        <div className="absolute top-1/4 right-1/4 w-[800px] h-[800px] bg-primary/30 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
+      <section className="relative flex min-h-[78vh] items-center overflow-hidden bg-black pt-36 pb-10 text-white">
+        {/* Animated teal gradient, fading into the black below */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            maskImage: "radial-gradient(ellipse 70% 75% at 50% 45%, black 25%, transparent 80%)",
+            WebkitMaskImage: "radial-gradient(ellipse 70% 75% at 50% 45%, black 25%, transparent 80%)",
+          }}
+        >
+          <Velaris bg="#000000" colors={["#9fd3e3", "#3f8aa0", "#1e4855", "#000000"]} speed={1.4} grain={0.3} height="100%" />
+        </div>
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-black" />
 
         <div className="container mx-auto px-6 relative z-10 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8 mx-auto"
+            className="mb-8 inline-flex items-center"
           >
-            <span className="text-sm font-medium tracking-wide uppercase text-white/80">Capabilities</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.34em] text-[#9fd3e3]/80">Capabilities</span>
           </motion.div>
 
           <motion.h1 
@@ -112,26 +131,70 @@ export default function Services() {
             className="text-5xl md:text-7xl lg:text-[6rem] font-display leading-[1.1] tracking-tighter mb-8 max-w-5xl mx-auto"
           >
             <span className="font-light">Everything you need. </span>
-            <span className="font-bold text-accent italic">Under one roof.</span>
+            <span className="bg-gradient-to-r from-[#e6f6fb] via-[#9fd3e3] to-[#3f8aa0] bg-clip-text font-bold text-transparent">Under one roof.</span>
           </motion.h1>
 
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl text-white/60 font-light max-w-3xl mx-auto leading-relaxed"
+            className="text-xl md:text-2xl text-white/70 font-light max-w-3xl mx-auto leading-relaxed"
           >
             We provide comprehensive, end-to-end execution for early-stage startups, turning raw ideas into funded, growing companies.
           </motion.p>
         </div>
       </section>
 
+      {/* Service deal: cards fly in and land in a grid as you scroll */}
+      <CardDeal
+        cards={DEAL_ITEMS.map((s, i) => ({
+          label: `${s.title}: ${s.subtitle}`,
+          content: (
+            <div className="h-full w-full bg-[var(--deal-bg,#0a0a0a)] text-[var(--deal-ink,#e6f6fb)] [container-type:size] border border-[#9fd3e3]/15">
+              <div className="flex h-full flex-col justify-between p-[7cqw]">
+                <span className="text-[1.6cqw] uppercase tracking-[0.3em] text-[var(--deal-mute,#7d9aa3)]">
+                  0{i + 1}
+                </span>
+                <div>
+                  <span className="block font-display text-[8cqw] leading-[0.95] font-bold tracking-tight">
+                    {s.title}
+                  </span>
+                  <span className="mt-[4cqw] block max-w-[80%] text-[3.4cqw] leading-[1.35] text-[var(--deal-mute,#7d9aa3)]">
+                    {s.subtitle}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ),
+        })) satisfies DealCard[]}
+        columns={3}
+        aspect={0.72}
+        radius={20}
+        length={3}
+        headroom={0.24}
+        footroom={0.08}
+        tint="#9fd3e3"
+        tintInk="#021018"
+        curl={90}
+      >
+        <div className="absolute inset-0 bg-black" />
+        <div className="absolute inset-x-0 top-0 h-[40svh] bg-[radial-gradient(60%_80%_at_50%_0%,rgba(159,211,227,0.18),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 flex items-start justify-center px-6 pt-[9svh] text-center">
+          <div style={{ opacity: "clamp(0, 1 - (var(--p) - 0.25) * 5, 1)" }}>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.34em] text-[#9fd3e3]/75">What we do</p>
+            <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-tight text-white md:text-6xl">
+              Six disciplines. <span className="text-[#9fd3e3]">One partner.</span>
+            </h2>
+          </div>
+        </div>
+      </CardDeal>
+
       {/* Detailed Services */}
       <section className="py-16">
         {SERVICES.map((service, index) => {
           const isDark = service.theme === "dark";
           return (
-            <div key={service.id} className={`w-full ${isDark ? 'dark bg-[#0a1f2e] text-foreground' : 'bg-white text-foreground'} py-32 relative overflow-hidden`}>
+            <div key={service.id} className={`w-full bg-black text-white py-32 relative overflow-hidden`}>
               {isDark && <div className="absolute inset-0 pattern-grid opacity-10" />}
               {!isDark && <div className="absolute inset-0 pattern-dots opacity-[0.03]" />}
               
@@ -146,7 +209,7 @@ export default function Services() {
                       viewport={{ once: true }}
                       className="relative"
                     >
-                      <div className={`w-20 h-20 flex items-center justify-center mb-8 border rounded-2xl ${isDark ? 'bg-white/5 border-white/10 text-white' : 'bg-secondary border-border text-primary'}`}>
+                      <div className={`w-20 h-20 flex items-center justify-center mb-8 border rounded-2xl ${isDark ? 'bg-white/5 border-white/10 text-white' : 'bg-white/5 border-white/10 text-[#9fd3e3]'}`}>
                         <service.icon className={`w-10 h-10 ${isDark ? 'text-accent' : 'text-primary'}`} />
                       </div>
                       
@@ -172,7 +235,7 @@ export default function Services() {
                       </ul>
 
                       <MagneticButton>
-                        <Link href="/contact" className={`group inline-flex h-14 px-8 items-center justify-center font-bold transition-colors rounded-full ${isDark ? 'bg-accent text-white hover:bg-white hover:text-primary' : 'bg-primary text-white hover:bg-accent'}`}>
+                        <Link href="/contact" className={`group inline-flex h-14 px-8 items-center justify-center font-bold transition-colors rounded-full ${isDark ? 'bg-accent text-white hover:bg-white hover:text-black' : 'bg-[#9fd3e3] text-black hover:bg-white'}`}>
                           Discuss this capability <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" />
                         </Link>
                       </MagneticButton>
@@ -193,7 +256,7 @@ export default function Services() {
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         style={{ filter: "contrast(1.05) saturate(0.9)" }}
                       />
-                      <div className={`absolute inset-0 bg-gradient-to-t ${isDark ? 'from-[#0a1f2e]/80 to-transparent' : 'from-white/40 to-transparent'}`} />
+                      <div className={`absolute inset-0 bg-gradient-to-t ${isDark ? 'from-black/80 to-transparent' : 'from-black/40 to-transparent'}`} />
                     </motion.div>
                   </div>
                   
@@ -205,7 +268,7 @@ export default function Services() {
       </section>
 
       {/* Engagement Models */}
-      <section className="py-32 bg-white">
+      <section className="py-32 bg-black">
         <div className="container mx-auto px-6">
           <div className="mb-20 text-center max-w-3xl mx-auto">
             <motion.h2 
@@ -269,7 +332,7 @@ export default function Services() {
               className="bg-secondary p-12 border border-border flex flex-col justify-between group hover-glow rounded-3xl"
             >
               <div>
-                <div className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-6 rounded-full">For Ongoing Needs</div>
+                <div className="inline-block px-3 py-1 bg-[#9fd3e3]/10 text-[#9fd3e3] text-xs font-bold uppercase tracking-widest mb-6 rounded-full">For Ongoing Needs</div>
                 <h3 className="text-4xl font-display font-bold text-primary mb-6">Monthly Retainer</h3>
                 <p className="text-muted-foreground mb-10 leading-relaxed text-lg">Designed to protect your cap table. We provide long-term continuous development, design, or marketing support structured as a sustainable operational expense.</p>
                 
@@ -290,7 +353,7 @@ export default function Services() {
               </div>
               
               <MagneticButton className="w-full">
-                <Link href="/contact" className="block w-full py-4 text-center border-2 border-primary font-bold text-primary hover:bg-primary hover:text-white transition-colors rounded-xl">
+                <Link href="/contact" className="block w-full py-4 text-center border-2 border-[#9fd3e3]/60 font-bold text-[#9fd3e3] hover:bg-[#9fd3e3] hover:text-black transition-colors rounded-xl">
                   Discuss Retainer Model
  मुलायम</Link>
               </MagneticButton>
@@ -300,7 +363,7 @@ export default function Services() {
       </section>
 
       {/* CTA */}
-      <section className="py-32 bg-primary relative text-center">
+      <section className="py-32 bg-black relative text-center border-t border-white/10">
         <div className="absolute inset-0 pattern-dots opacity-20 mix-blend-multiply" />
         <div className="container mx-auto px-6 relative z-10">
           <motion.div
@@ -313,7 +376,7 @@ export default function Services() {
             <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-8">Stop struggling alone.</h2>
             <p className="text-xl text-white/70 mb-10 leading-relaxed max-w-2xl mx-auto">Get a full-stack partner who cares about your success as much as you do.</p>
             <MagneticButton>
-              <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-white px-10 text-lg font-bold text-primary overflow-hidden rounded-full shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] transition-all">
+              <Link href="/contact" className="group relative inline-flex h-16 items-center justify-center bg-[#9fd3e3] px-10 text-lg font-bold text-black overflow-hidden rounded-full shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] transition-all">
                 <span className="relative flex items-center gap-3">
                   Let's Build It <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </span>

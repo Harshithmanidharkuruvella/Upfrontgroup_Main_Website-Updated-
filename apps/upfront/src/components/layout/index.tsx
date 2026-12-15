@@ -1,3 +1,4 @@
+import BeamWordmarkFooter from "@/components/ui/beam-wordmark-footer";
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Linkedin, Twitter, Instagram, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -167,80 +168,61 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#020817] text-white pt-32 pb-12 relative overflow-hidden border-t-2 border-accent">
-        {/* Subtle animated gradient */}
-        <div className="absolute -bottom-1/2 -left-1/4 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,_var(--color-accent)_0%,_transparent_70%)] opacity-20 blur-3xl pointer-events-none mix-blend-screen" />
-        
-        {/* Subtle grid background */}
-        <div className="absolute inset-0 pattern-grid opacity-10 pointer-events-none"></div>
-        
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-24">
-            
-            {/* Brand Column */}
-            <div className="lg:col-span-2">
-              <Link href="/" className="flex items-center group mb-8 h-12 w-48 justify-start">
-                <img 
-                  src="/logo.png" 
-                  alt="UpFront Executive Search" 
-                  className="max-h-full scale-[3] origin-left brightness-0 invert opacity-90 drop-shadow-md transition-all duration-300 group-hover:scale-[3.15]"
-                  style={{ objectFit: 'contain', imageRendering: '-webkit-optimize-contrast' }}
-                />
-              </Link>
-              <p className="text-white/60 text-lg max-w-md font-light leading-relaxed mb-10">
-                We are a startup enablement company that genuinely becomes part of your journey. We don't just support startups; we build alongside you and grow with your equity.
-              </p>
-              <p className="font-display text-accent font-semibold tracking-widest uppercase text-sm">
-                Your Startup Partner. Your Growth Engine.
-              </p>
-            </div>
-            
-            {/* Nav Columns */}
+      <BeamWordmarkFooter
+        brand="UpFront"
+        company="UpFront Group"
+        credits={[]}
+        background="#000000"
+        ink="#e6f6fb"
+        muted="#7d8c93"
+        accent="#9fd3e3"
+        wordTop="#1e4855"
+        wordFoot="#000000"
+        wordWeight={700}
+        logo="/logo.png"
+        topSlot={
+          <div className="bwf-top">
             <div>
-              <h4 className="font-display font-bold text-xl mb-8">Expertise</h4>
-              <ul className="space-y-4">
-                <li><Link href="/services" className="text-white/60 hover:text-white transition-colors flex items-center gap-2 group"><ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Technology & Product</Link></li>
-                <li><Link href="/services" className="text-white/60 hover:text-white transition-colors flex items-center gap-2 group"><ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Marketing & Growth</Link></li>
-                <li><Link href="/services" className="text-white/60 hover:text-white transition-colors flex items-center gap-2 group"><ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Design & Branding</Link></li>
-                <li><Link href="/services" className="text-white/60 hover:text-white transition-colors flex items-center gap-2 group"><ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Business Strategy</Link></li>
-              </ul>
+              <h3>
+                Ready to build with <span>signal</span>?
+              </h3>
+              <p>Tell us what you are building and where you are stuck. We will tell you quickly if there is a fit.</p>
             </div>
-            
-            <div>
-              <h4 className="font-display font-bold text-xl mb-8">Firm</h4>
-              <ul className="space-y-4">
-                <li><Link href="/about" className="text-white/60 hover:text-white transition-colors flex items-center gap-2 group"><ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all"/> About Us</Link></li>
-                <li><Link href="/clients" className="text-white/60 hover:text-white transition-colors flex items-center gap-2 group"><ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Our Clients</Link></li>
-                <li><Link href="/careers" className="text-white/60 hover:text-white transition-colors flex items-center gap-2 group"><ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Careers</Link></li>
-                <li><Link href="/contact" className="text-white/60 hover:text-white transition-colors flex items-center gap-2 group"><ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all"/> Contact</Link></li>
-              </ul>
-            </div>
+            <a className="bwf-cta" href="/contact">
+              Start the conversation
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
           </div>
-          
-          <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex gap-6">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-accent transition-colors">
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-accent transition-colors">
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-accent transition-colors">
-                <Instagram className="w-4 h-4" />
-              </a>
-            </div>
-            
-            <div className="flex gap-6 text-sm text-white/40">
-              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-            </div>
-            
-            <div className="text-sm text-white/40">
-              © {new Date().getFullYear()} Upfront Startup Enablement.
-            </div>
-          </div>
-        </div>
-      </footer>
+        }
+        fontSans='"Outfit", ui-sans-serif, system-ui, sans-serif'
+        socials={[
+          { label: "LinkedIn", href: "#", icon: "linkedin" },
+          { label: "Instagram", href: "#", icon: "instagram" },
+          { label: "YouTube", href: "#", icon: "youtube" },
+        ]}
+        columns={[
+          {
+            title: "Services",
+            links: [
+              { label: "Technology & Product", href: "/services" },
+              { label: "Marketing & Growth", href: "/services" },
+              { label: "Design & Branding", href: "/services" },
+              { label: "Business Strategy", href: "/services" },
+            ],
+          },
+          {
+            title: "Company",
+            links: [
+              { label: "About Us", href: "/about" },
+              { label: "Our Clients", href: "/clients" },
+              { label: "Careers", href: "/careers" },
+              { label: "Contact", href: "/contact" },
+            ],
+          },
+        ]}
+      />
     </div>
   );
 }

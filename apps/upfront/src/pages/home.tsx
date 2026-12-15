@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Code, Megaphone, Palette, Briefcase, Zap, LineChart, Handshake, Users, Target } from "lucide-react";
+import { ArrowRight, Code, Megaphone, Palette, Briefcase, Users } from "lucide-react";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { Silk } from "@/components/ui/silk";
 import { HeroScrollDemo } from "@/components/ui/hero-scroll-demo";
 import { LaptopCarousel } from "@/components/ui/laptop-carousel";
+import { UpFrontMethodSection } from "@/components/upfront-method-section";
 
 const TICKER_ITEMS = [
   "B2B SaaS", "D2C Brands", "HealthTech", "FinTech", 
@@ -51,37 +52,6 @@ const SERVICES = [
     title: "Team & Talent",
     desc: "Access to our core team of builders, fractional CXO support, and elite network introductions.",
     icon: Users
-  }
-];
-
-const PROCESS = [
-  {
-    step: "01",
-    icon: Zap,
-    title: "Clarity Before Commitment",
-    desc: "We begin with the founder, the market, and the tension worth solving before anyone starts talking about scale.",
-    note: "No inflated promises. No performative pitch theatre."
-  },
-  {
-    step: "02",
-    icon: Target,
-    title: "Pressure-Test The Opportunity",
-    desc: "We challenge the idea from every angle until the signal is strong enough to build around with confidence.",
-    note: "The goal is conviction, not comfort."
-  },
-  {
-    step: "03",
-    icon: Handshake,
-    title: "Build The Core Engine",
-    desc: "Once alignment is real, we shape the brand, design the product, and build the operating core together.",
-    note: "Execution across product, design, growth, and strategy."
-  },
-  {
-    step: "04",
-    icon: LineChart,
-    title: "Scale With Precision",
-    desc: "After launch, we refine what works, remove what doesn't, and grow the company with deliberate discipline.",
-    note: "Momentum is earned through iteration."
   }
 ];
 
@@ -302,151 +272,7 @@ export default function Home() {
       </section>
 
       {/* 6. PROCESS */}
-      <section className="py-32 md:py-40 bg-gradient-to-b from-[#020817] via-[#06101e] to-[#020817] text-white relative overflow-hidden">
-        {/* Ambient background effects */}
-        <div className="absolute inset-0 pattern-grid opacity-[0.04]" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-accent/[0.07] rounded-full blur-[180px]" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent/[0.04] rounded-full blur-[150px]" />
-        
-        <div className="container mx-auto px-6 relative z-10">
-          {/* Section Header */}
-          <div className="text-center mb-28 max-w-4xl mx-auto">
-            <motion.div 
-              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              viewport={{ once: true }}
-            >
-              <p className="mb-6 text-xs font-semibold uppercase tracking-[0.34em] text-accent/70">The UpFront Method</p>
-              <h2 className="text-4xl font-display font-bold leading-[0.95] md:text-7xl mb-8">
-                From founder conviction to a company built with signal.
-              </h2>
-              <p className="max-w-2xl mx-auto text-lg leading-relaxed text-white/50 md:text-xl">
-                This is not an agency handoff. It is a deliberate partnership model designed to sharpen decisions, create clarity, and build the right engine before chasing growth.
-              </p>
-            </motion.div>
-          </div>
-
-          {/* Timeline Steps */}
-          <div className="max-w-6xl mx-auto relative">
-            {/* Vertical timeline line */}
-            <div className="absolute left-6 md:left-10 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.08] to-transparent hidden md:block" />
-
-            {PROCESS.map((step, i) => {
-              const Icon = step.icon;
-              const isLast = i === PROCESS.length - 1;
-              return (
-                <motion.div
-                  key={step.step}
-                  initial={{ opacity: 0, y: 60 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.08, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  className={`relative grid grid-cols-1 md:grid-cols-[80px_1fr] gap-6 md:gap-12 ${!isLast ? 'mb-12 md:mb-20' : ''}`}
-                >
-                  {/* Timeline node */}
-                  <div className="hidden md:flex flex-col items-center relative z-10">
-                    <div className="relative group/node">
-                      {/* Outer glow ring */}
-                      <div className="absolute -inset-2 rounded-full bg-accent/10 opacity-0 group-hover/node:opacity-100 blur-md transition-all duration-700" />
-                      {/* Node circle */}
-                      <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#0a1628] shadow-[0_0_20px_rgba(0,0,0,0.5)]">
-                        <Icon className="h-5 w-5 text-accent/70" strokeWidth={1.5} />
-                      </div>
-                    </div>
-                    {/* Vertical connector segment */}
-                    {!isLast && (
-                      <div className="w-px flex-1 mt-4 bg-gradient-to-b from-accent/20 to-transparent" />
-                    )}
-                  </div>
-
-                  {/* Content card */}
-                  <div className="group relative">
-                    {/* Massive background step number */}
-                    <div className="absolute -top-6 -right-2 md:-top-8 md:right-4 select-none pointer-events-none">
-                      <span className="font-display text-[8rem] md:text-[12rem] font-black leading-none text-white/[0.02] group-hover:text-accent/[0.04] transition-colors duration-700">
-                        {step.step}
-                      </span>
-                    </div>
-
-                    {/* Card container */}
-                    <div className="relative rounded-3xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm overflow-hidden transition-all duration-500 group-hover:border-white/[0.12] group-hover:bg-white/[0.035] group-hover:shadow-[0_30px_100px_-30px_rgba(0,0,0,0.5)]">
-                      {/* Top accent line */}
-                      <div className="h-px w-full bg-gradient-to-r from-transparent via-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-
-                      <div className="p-8 md:p-12 relative z-10">
-                        {/* Mobile icon + step row */}
-                        <div className="flex md:hidden items-center gap-4 mb-6">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5">
-                            <Icon className="h-5 w-5 text-accent/70" strokeWidth={1.5} />
-                          </div>
-                          <span className="font-display text-sm font-bold text-accent/40 uppercase tracking-[0.2em]">Step {step.step}</span>
-                        </div>
-
-                        {/* Main content area */}
-                        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-start">
-                          {/* Left: Title + Description */}
-                          <div>
-                            <div className="hidden md:flex items-center gap-3 mb-5">
-                              <span className="font-display text-xs font-bold text-accent/40 uppercase tracking-[0.25em]">Step {step.step}</span>
-                              <div className="h-px w-10 bg-gradient-to-r from-accent/30 to-transparent" />
-                            </div>
-
-                            <h3 className="text-2xl md:text-4xl font-display font-bold text-white leading-[1.1] mb-5 group-hover:text-white transition-colors">
-                              {step.title}
-                            </h3>
-                            
-                            <p className="text-base md:text-lg leading-relaxed text-white/50 max-w-xl group-hover:text-white/60 transition-colors duration-500">
-                              {step.desc}
-                            </p>
-                          </div>
-
-                          {/* Right: Design Principle callout */}
-                          <div className="lg:w-72 flex-shrink-0">
-                            <div className="relative rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 group-hover:border-accent/[0.15] group-hover:bg-accent/[0.02] transition-all duration-500">
-                              {/* Left accent bar */}
-                              <div className="absolute left-0 top-6 bottom-6 w-[2px] rounded-full bg-gradient-to-b from-accent/40 via-accent/20 to-transparent" />
-                              
-                              <div className="pl-4">
-                                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-accent/50 mb-3 group-hover:text-accent/70 transition-colors">
-                                  Design Principle
-                                </p>
-                                <p className="text-sm leading-relaxed text-white/40 group-hover:text-white/60 transition-colors duration-500 italic">
-                                  "{step.note}"
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Why It Works - Bottom statement */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            viewport={{ once: true }}
-            className="mx-auto mt-28 max-w-4xl text-center"
-          >
-            <div className="inline-flex items-center gap-3 mb-6">
-              <div className="h-px w-8 bg-accent/30" />
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent/60">
-                Why It Works
-              </p>
-              <div className="h-px w-8 bg-accent/30" />
-            </div>
-            <p className="text-xl md:text-2xl leading-relaxed text-white/50 font-light">
-              The strongest outcomes come from fewer handoffs, sharper judgment, and a partner that helps make the hard decisions early — not after time and money have already been spent.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <UpFrontMethodSection />
 
       <section className="relative overflow-hidden bg-white py-28" id="cta">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(30,72,85,0.08),_transparent_55%)]" />
