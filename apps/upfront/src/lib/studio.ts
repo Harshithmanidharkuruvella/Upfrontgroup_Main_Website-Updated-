@@ -1,5 +1,11 @@
 import * as THREE from "three";
 
+/**
+ * Shadows worked out by the graphics chip. iPhone Safari puts everything in shadow instead, and they cost
+ * a phone a lot of work, so touch devices go without and draw soft ones where an object needs grounding.
+ */
+export const castsShadows = () => !matchMedia("(pointer: coarse)").matches;
+
 /** A dark studio with softboxes: what the metal has to reflect. */
 export function studio(renderer: THREE.WebGLRenderer) {
   const room = new THREE.Scene();

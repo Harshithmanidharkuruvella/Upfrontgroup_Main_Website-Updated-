@@ -21,7 +21,14 @@ export function ServicesHero() {
     gsap
       .timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: true },
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          // On a phone the slabs are still flying as the next section arrives, so the screen is never empty.
+          end: () => (window.innerWidth < 1024 ? "bottom 25%" : "bottom bottom"),
+          invalidateOnRefresh: true,
+          scrub: true,
+        },
       })
       .to(time, { current: 1, duration: 1, ease: "power1.in" }, 0)
       .to(q("[data-hero-copy]"), { yPercent: -18, duration: 0.55 }, 0)
@@ -30,11 +37,11 @@ export function ServicesHero() {
   useScrollScene(ref, build);
 
   return (
-    <section ref={ref} className="relative bg-[#04101a] text-white motion-safe:h-[200svh]">
+    <section ref={ref} className="relative bg-[#04101a] text-white motion-safe:h-[150svh] lg:motion-safe:h-[200svh]">
       <div data-tone="dark" className="sticky top-0 h-svh min-h-[360px] overflow-hidden">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(55%_65%_at_70%_45%,#2f7a91_0%,#12394a_38%,#04101a_100%)]" />
-        <div data-hero-field className="absolute inset-x-0 top-[8%] h-[46%] [@media(min-height:760px)]:top-[4%] [@media(min-height:760px)]:h-[58%] max-lg:[@media(max-height:500px)]:left-1/2 max-lg:[@media(max-height:500px)]:top-[12%] max-lg:[@media(max-height:500px)]:h-[88%] lg:inset-0! lg:h-full!">
-          <SlabField formations={HERO_FORMATIONS} time={time} anchor={0.7} still={still} className="h-full w-full" />
+        <div data-hero-field className="absolute inset-0 max-lg:[@media(max-height:500px)]:left-1/2 max-lg:[@media(max-height:500px)]:top-[12%]">
+          <SlabField formations={HERO_FORMATIONS} time={time} anchor={0.7} rise={0.34} still={still} className="h-full w-full" />
         </div>
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,#04101a_8%,rgba(4,16,26,0.55)_48%,transparent)]" />
 

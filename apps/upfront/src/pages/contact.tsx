@@ -68,7 +68,8 @@ export default function Contact() {
   const ref = useRef<HTMLElement>(null);
   const still = Boolean(useReducedMotion());
   const [isSuccess, setIsSuccess] = useState(false);
-  const [sendFailed, setSendFailed] = useState(false);
+  // When sending fails: a ready-written email with everything the visitor typed.
+  const [fallback, setFallback] = useState("");
   const [jobName, setJobName] = useState("");
   useScrollScene(ref, buildIntro);
 
@@ -103,7 +104,7 @@ export default function Contact() {
   });
 
   const onSubmit = async (data: z.infer<typeof contactSchema>) => {
-    setSendFailed(false);
+    setFallback("");
     const inquiry = INQUIRY_LABELS[data.roleType] ?? data.roleType;
     const person = `${data.firstName} ${data.lastName}`;
     const role = data.roleType === "candidate" ? jobName : "";
@@ -135,7 +136,16 @@ export default function Contact() {
       window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
     } catch (error) {
       console.error("Contact form was not sent:", error);
-      setSendFailed(true);
+      const lines = [
+        `Name: ${person}`,
+        `Email: ${data.email}`,
+        ...(data.company ? [`Startup: ${data.company}`] : []),
+        `Inquiry: ${inquiry}`,
+        ...(role ? [`Role: ${role}`] : []),
+        "",
+        data.message,
+      ];
+      setFallback(`mailto:${PITCH_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`);
     }
   };
 
@@ -274,14 +284,19 @@ export default function Contact() {
                     {isSubmitting ? "Sending..." : "Submit Details"}
                     {!isSubmitting && <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />}
                   </button>
-                  {sendFailed && (
-                    <p role="alert" className="leading-relaxed text-[#a3271f]">
-                      Your message was not sent. Please try again, or email us at{" "}
-                      <a href={`mailto:${PITCH_EMAIL}`} className="break-all font-bold underline">
-                        {PITCH_EMAIL}
+                  {fallback && (
+                    <div role="alert" className="rounded-2xl bg-[#fbe4d6] p-5 text-[#5c1f0a]">
+                      <p className="leading-relaxed">
+                        We could not send this from the page. Your message is safe: send it from your own email app, already
+                        written for you.
+                      </p>
+                      <a
+                        href={fallback}
+                        className="mt-4 inline-flex min-h-12 items-center rounded-full bg-[#5c1f0a] px-6 py-2 font-bold text-white transition-colors hover:bg-[#0a1f2e]"
+                      >
+                        Send by email
                       </a>
-                      .
-                    </p>
+                    </div>
                   )}
                 </form>
               </motion.div>

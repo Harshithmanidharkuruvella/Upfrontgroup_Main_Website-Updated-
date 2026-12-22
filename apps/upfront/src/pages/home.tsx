@@ -289,10 +289,10 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col gap-4 lg:items-end">
-                <MagneticButton>
+                <MagneticButton className="w-full sm:w-auto">
                   <Link
                     href="/contact"
-                    className="group inline-flex h-14 items-center justify-center rounded-full bg-white px-8 text-sm font-bold uppercase tracking-[0.18em] text-primary transition-all hover:bg-accent hover:text-primary-foreground"
+                    className="group inline-flex h-14 items-center justify-center rounded-full bg-white w-full whitespace-nowrap px-5 sm:w-auto sm:px-8 text-sm font-bold uppercase tracking-[0.04em] sm:tracking-[0.18em] text-primary transition-all hover:bg-accent hover:text-primary-foreground"
                   >
                     Start The Conversation
                     <ArrowRight className="ml-3 h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -300,7 +300,7 @@ export default function Home() {
                 </MagneticButton>
                 <Link
                   href="/services"
-                  className="inline-flex h-14 items-center justify-center rounded-full border border-white/15 bg-white/5 px-8 text-sm font-semibold uppercase tracking-[0.18em] text-white/80 transition-all hover:border-white/35 hover:bg-white/10 hover:text-white"
+                  className="inline-flex h-14 items-center justify-center rounded-full border border-white/15 bg-white/5 w-full whitespace-nowrap px-5 sm:w-auto sm:px-8 text-sm font-semibold uppercase tracking-[0.04em] sm:tracking-[0.18em] text-white/80 transition-all hover:border-white/35 hover:bg-white/10 hover:text-white"
                 >
                   Review Our Capabilities
                 </Link>

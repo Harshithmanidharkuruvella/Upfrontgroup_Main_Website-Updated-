@@ -56,15 +56,17 @@ function buildScene(root: HTMLElement) {
 
   const box = root.querySelector("[data-box]");
   gsap.set("[data-door]", { visibility: "visible" });
+  // Stacked on a phone, the box opens as it comes into view; beside the agreement it waits its turn.
+  const stacked = () => window.innerWidth < 1024;
   gsap
-    .timeline({ scrollTrigger: { trigger: box, start: "top 45%", end: "top 5%", scrub: 0.6 } })
+    .timeline({ scrollTrigger: { trigger: box, start: () => (stacked() ? "top 82%" : "top 45%"), end: () => (stacked() ? "top 38%" : "top 5%"), scrub: 0.6 } })
     .to("[data-door='left']", { rotationY: -104, ease: "power1.inOut" }, 0)
     .to("[data-door='right']", { rotationY: 104, ease: "power1.inOut" }, 0)
     .from("[data-inside]", { opacity: 0, scale: 0.9, ease: "power1.out" }, 0.1);
 }
 
 const doorClass =
-  "invisible absolute inset-y-0 z-10 flex w-1/2 items-center overflow-hidden bg-[linear-gradient(160deg,#0b0f13,#000_60%)] font-display text-[clamp(2.75rem,6.4vw,6.5rem)] font-bold tracking-tighter text-white/90 [backface-visibility:hidden]";
+  "invisible absolute inset-y-0 z-10 flex w-1/2 items-start overflow-hidden pt-24 lg:items-center lg:pt-0 bg-[linear-gradient(160deg,#0b0f13,#000_60%)] font-display text-[clamp(2.75rem,6.4vw,6.5rem)] font-bold tracking-tighter text-white/90 [backface-visibility:hidden]";
 
 export function Agreements() {
   const ref = useRef<HTMLElement>(null);

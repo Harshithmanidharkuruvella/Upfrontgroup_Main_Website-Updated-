@@ -190,7 +190,7 @@ export function TogetherCta() {
   useScrollScene(ref, buildTogether);
 
   return (
-    <section ref={ref} className="relative flex min-h-svh items-center overflow-hidden bg-[#04101a] py-32 text-center text-white">
+    <section ref={ref} className="relative flex min-h-[80svh] items-center overflow-hidden bg-[#04101a] py-28 lg:min-h-svh lg:py-32 text-center text-white">
       <div aria-hidden className="absolute inset-0">
         <Velaris bg="#04101a" colors={["#2f7a91", "#1e4855", "#0a1f2e", "#04101a"]} speed={1.2} grain={0.25} height="100%" />
       </div>

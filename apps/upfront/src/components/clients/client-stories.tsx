@@ -70,7 +70,7 @@ export function ClientStories({ stories }: { stories: ClientStory[] }) {
         digit.style.transform = `translateY(${(1 - enter) * 112 - leave * 112}%)`;
       });
       const label = figure.querySelector<HTMLElement>("[data-count]")!;
-      label.style.opacity = String(smooth(clamp((from + 0.25) / 0.22)) * (1 - smooth(clamp((from - 0.08) / 0.25))));
+      label.style.opacity = String(smooth(clamp((from + 0.25) / 0.22)) * (1 - smooth(clamp(from / 0.1))));
     });
     const tone = shown > 4.55 ? "light" : "dark";
     if (stage.dataset.tone !== tone) {
@@ -164,7 +164,7 @@ export function ClientStories({ stories }: { stories: ClientStory[] }) {
         {stories.map((story, i) => (
           <article key={story.client} aria-label={story.client} className={i === 2 ? "text-[#0a1f2e]" : "text-white"}>
             <div data-beat="figure" className="h-[135svh]" />
-            <div data-beat="story" className="container mx-auto flex min-h-[125svh] flex-col px-6 pb-[24svh] lg:pb-[40svh]">
+            <div data-beat="story" className="container mx-auto flex flex-col px-6 pb-[12svh] lg:min-h-[125svh] lg:pb-[40svh]">
               <div className={`lg:w-[47%] ${i === 1 ? "lg:ml-auto" : ""}`}>
                 <p className={`text-lg md:text-xl ${i === 2 ? "text-[#1e4855]" : "text-[#bfe4ef]"}`}>Example project: {story.client}</p>
                 <h3 className="mt-4 font-display text-[clamp(2.2rem,4.3vw,4.35rem)] font-bold leading-[1] tracking-[-0.035em]">

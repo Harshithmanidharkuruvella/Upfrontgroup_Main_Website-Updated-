@@ -202,7 +202,8 @@ export function CardDeal({
       // Phones get one column at full width; when that's taller than the screen the section grows and the stack
       // scrolls up as the cards land, so every card is seen arriving.
       const phone = W < 640;
-      const cols = phone ? 1 : Math.min(columns, n);
+      // An upright tablet gets two larger columns instead of a thin row in an empty screen.
+      const cols = phone ? 1 : Math.min(W < 1024 && H > W ? 2 : columns, n);
       const rows = Math.ceil(n / cols);
       const gap = phone ? 14 : Math.min(22, Math.max(12, W * 0.014));
       const availW = Math.min(W * 0.9, 1100);
@@ -248,7 +249,11 @@ export function CardDeal({
 
       const rect = sec.getBoundingClientRect();
       // Start dealing while the section is still coming into view, so there's no empty screen before the first card.
-      const lead = H * 0.55;
+      // On phones and tablets that is as soon as the section shows.
+      const small = W < 1024;
+      const lead = H * (small ? 0.95 : 0.55);
+      // How much of the pinned screen is still below the fold while the section arrives.
+      const below = small ? Math.max(0, rect.top) : 0;
       const target = reduced
         ? 1
         : clamp((lead - rect.top) / Math.max(1, rect.height - H + lead));
@@ -257,7 +262,7 @@ export function CardDeal({
 
       // One card after another: each starts STEP after the last and takes FLIGHT to land.
       // Each flight is long and the next starts well before it ends, so two cards are usually in the air.
-      const START = 0.04;
+      const START = small ? 0 : 0.04;
       const FLIGHT = n > 1 ? (0.8 - START) / (1 + (n - 1) * 0.32) : 0.76;
       const STEP = FLIGHT * 0.32;
       const pt = clamp(
@@ -277,7 +282,7 @@ export function CardDeal({
         const u = 1 - e;
         const from = {
           x: g.x + s * W * 0.2,
-          y: H / 2 + size.h * 0.75 + H * 0.08,
+          y: Math.max(H / 2 + size.h * 0.75 + H * 0.08 - below, g.y + size.h * 0.5),
         };
         const via = { x: g.x + s * W * 0.03, y: g.y + H * 0.3 };
         const x = u * u * from.x + 2 * u * e * via.x + e * e * g.x;

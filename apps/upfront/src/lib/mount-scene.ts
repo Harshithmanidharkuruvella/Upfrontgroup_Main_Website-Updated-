@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { pixelBudget } from "@/lib/pixel-budget";
-import { studio } from "@/lib/studio";
+import { castsShadows, studio } from "@/lib/studio";
 
 export type SceneParts = {
   scene: THREE.Scene;
@@ -26,7 +26,7 @@ export function mountScene(host: HTMLElement, still: boolean, build: (parts: Sce
   }
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 0.95;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = castsShadows();
   renderer.shadowMap.type = THREE.PCFShadowMap;
   // Out of the flow, so the canvas follows its host's size and never sets it.
   renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%";

@@ -32,7 +32,7 @@ export function Industries({ items }: { items: Entry[] }) {
     <section
       ref={ref}
       data-tone="light"
-      className="relative rounded-t-[2rem] bg-[linear-gradient(170deg,#ffffff_0%,#e6f3f7_45%,#b9dde8_100%)] py-28 text-[#0a1f2e] md:rounded-t-[3.5rem] md:py-44"
+      className="relative z-20 -mt-8 rounded-t-[2rem] bg-[linear-gradient(170deg,#ffffff_0%,#e6f3f7_45%,#b9dde8_100%)] py-28 text-[#0a1f2e] md:-mt-14 md:rounded-t-[3.5rem] md:py-44"
     >
       <div className="container mx-auto px-6">
         <div className="grid gap-7 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">

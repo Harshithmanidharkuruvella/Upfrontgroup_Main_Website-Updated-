@@ -2,7 +2,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import * as THREE from "three";
 import { cards, products, scanner } from "@/components/clients/artefacts";
 import { pixelBudget } from "@/lib/pixel-budget";
-import { studio } from "@/lib/studio";
+import { castsShadows, studio } from "@/lib/studio";
 
 const FOV = 26;
 /** Half the height of the world, in units, that fits on screen. */
@@ -99,7 +99,7 @@ export function ArtefactStage({ time, onFrame, still, className }: ArtefactStage
     if (renderer && environment) {
       renderer.toneMapping = THREE.NeutralToneMapping;
       renderer.toneMappingExposure = 0.92;
-      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.enabled = castsShadows();
       renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.domElement.style.cssText = "display:block;width:100%;height:100%";
       host.appendChild(renderer.domElement);

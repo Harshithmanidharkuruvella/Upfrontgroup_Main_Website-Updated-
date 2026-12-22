@@ -121,8 +121,8 @@ export default function Services() {
         curl={90}
       >
         <div className="absolute inset-0 bg-[#04101a]" />
-        <div className="absolute inset-x-0 top-0 h-[40svh] bg-[radial-gradient(60%_80%_at_50%_0%,rgba(159,211,227,0.18),transparent_70%)]" />
-        <div className="pointer-events-none absolute inset-0 flex items-start justify-center px-6 pt-[9svh] text-center">
+        <div style={{ opacity: "clamp(0, var(--p) * 6 - 0.6, 1)" }} className="absolute inset-x-0 top-0 h-[40svh] bg-[radial-gradient(60%_80%_at_50%_0%,rgba(159,211,227,0.18),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 flex items-start justify-center px-6 pt-[max(9svh,7.25rem)] text-center">
           <div style={{ opacity: "clamp(0, 1 - (var(--p) - 0.25) * 5, 1)" }}>
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.34em] text-[#9fd3e3]/75">What we do</p>
             <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-tight text-white md:text-6xl">

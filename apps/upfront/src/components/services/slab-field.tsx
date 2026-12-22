@@ -16,11 +16,13 @@ type SlabFieldProps = {
   time: RefObject<number>;
   /** Horizontal place of the shape on wide screens, 0 left to 1 right. */
   anchor?: number;
+  /** Vertical place of the shape on upright screens, 0 top to 1 bottom. */
+  rise?: number;
   still: boolean;
   className?: string;
 };
 
-export function SlabField({ formations, time, anchor = 0.5, still, className }: SlabFieldProps) {
+export function SlabField({ formations, time, anchor = 0.5, rise = 0.5, still, className }: SlabFieldProps) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -128,6 +130,7 @@ export function SlabField({ formations, time, anchor = 0.5, still, className }: 
       const fit = Math.min(1, camera.aspect * room);
       camera.position.z = REACH / Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / fit;
       if (wide) camera.setViewOffset(width, height, (0.5 - anchor) * width, 0, width, height);
+      else if (height > width) camera.setViewOffset(width, height, 0, (0.5 - rise) * height, width, height);
       else camera.clearViewOffset();
       camera.updateProjectionMatrix();
     };
@@ -179,7 +182,7 @@ export function SlabField({ formations, time, anchor = 0.5, still, className }: 
       renderer.forceContextLoss();
       renderer.domElement.remove();
     };
-  }, [formations, time, anchor, still]);
+  }, [formations, time, anchor, rise, still]);
 
   return <div ref={hostRef} aria-hidden className={className} />;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { castsShadows } from "@/lib/studio";
 import { mountScene } from "@/lib/mount-scene";
 import { whenFonts } from "@/lib/when-fonts";
 
@@ -146,7 +147,8 @@ export function KeyField({ keys, layout, held = null, typed, still, onFail, clas
       const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.ShadowMaterial({ opacity: 0.34 }));
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
-      scene.add(floor);
+      const cast = castsShadows();
+      if (cast) scene.add(floor);
 
       const body = capGeometry();
       const face = loft(dish(0.002), TOP * 2);
@@ -180,7 +182,15 @@ export function KeyField({ keys, layout, held = null, typed, still, onFail, clas
         glow.rotation.x = -Math.PI / 2;
         glow.position.y = 0.012;
         holder.add(glow);
-        return { cap, holder, moving, shell, art, map, glow, y: still ? 0 : 5 + i * 1.6, speed: 0 };
+        const shade = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.1, 2),
+          new THREE.MeshBasicMaterial({ map: spill, color: "#00080e", transparent: true, opacity: 0, depthWrite: false }),
+        );
+        shade.rotation.x = -Math.PI / 2;
+        shade.position.set(0.22, 0.006, -0.12);
+        shade.renderOrder = -1;
+        if (!cast) holder.add(shade);
+        return { cap, holder, moving, shell, art, map, glow, shade, y: still ? 0 : 5 + i * 1.6, speed: 0 };
       });
       // The display font may arrive after the first drawing.
       const stopFonts = whenFonts(() => {
@@ -283,6 +293,9 @@ export function KeyField({ keys, layout, held = null, typed, still, onFail, clas
             }
             item.moving.position.y = item.y + 0.3;
             const light = item.glow.material as THREE.MeshBasicMaterial;
+            // The nearer the key, the firmer its shadow.
+            (item.shade.material as THREE.MeshBasicMaterial).opacity =
+              THREE.MathUtils.clamp(1 - item.y * 0.35, 0, 1) * (layout === "row" ? 0.42 : 0.8);
             light.opacity = THREE.MathUtils.damp(light.opacity, pressed ? 0.95 : 0, pressed ? 30 : 5, delta);
           });
         },
