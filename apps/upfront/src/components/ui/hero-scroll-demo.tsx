@@ -2,6 +2,9 @@ import React from "react";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { GradientBlinds } from "@/components/ui/gradient-blinds";
 
+// One array for the life of the page: a new one would rebuild the canvas.
+const BLINDS = ['#0a1f2e', '#1e4855', '#f5693d', '#1e4855'];
+
 export function HeroScrollDemo() {
   return (
     <div className="flex flex-col overflow-hidden bg-secondary">
@@ -16,7 +19,7 @@ export function HeroScrollDemo() {
       >
         <div className="h-full w-full bg-[#0a1f2e] flex flex-col justify-center relative overflow-hidden text-white rounded-2xl">
           <GradientBlinds
-            gradientColors={['#0a1f2e', '#1e4855', '#f5693d', '#1e4855']}
+            gradientColors={BLINDS}
             angle={45}
             noise={0.5}
             blindCount={12}
@@ -29,8 +32,8 @@ export function HeroScrollDemo() {
             mixBlendMode="normal"
             className="absolute inset-0 z-0 opacity-80"
           />
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1556761175-5973dc0f32d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1632&q=80')] bg-cover bg-center opacity-10 mix-blend-overlay z-1"></div>
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 md:gap-x-12 md:gap-y-8 p-4 sm:p-6 md:p-10 lg:p-14">
+          <div aria-hidden className="absolute inset-0 bg-[#04101a]/45"></div>
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-4 md:gap-x-12 md:gap-y-8 p-4 sm:p-6 md:p-10 lg:p-14">
             {[
               "Zero Cash Upfront: We don't charge you money. We grow with your equity.",
               "End-To-End: From tech build & UI/UX to Go-to-Market strategies, everything happens under one roof.",

@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { runOnScreen } from '@/lib/run-on-screen';
 
 interface SilkProps {
   speed?: number;
@@ -18,7 +19,6 @@ export const Silk: React.FC<SilkProps> = ({
   className = '',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -86,10 +86,7 @@ export const Silk: React.FC<SilkProps> = ({
 
       // Throttle to target FPS
       const elapsed = currentTime - lastFrameTime;
-      if (elapsed < frameInterval) {
-        animationRef.current = requestAnimationFrame(drawSilk);
-        return;
-      }
+      if (elapsed < frameInterval - 1) return;
       lastFrameTime = currentTime - (elapsed % frameInterval);
 
       const width = canvas.width;
@@ -195,17 +192,14 @@ export const Silk: React.FC<SilkProps> = ({
       ctx.restore();
 
       time += 0.055;
-      animationRef.current = requestAnimationFrame(drawSilk);
     };
 
-    animationRef.current = requestAnimationFrame(drawSilk);
+    const stop = runOnScreen(canvas, drawSilk);
 
     return () => {
       window.removeEventListener('resize', handleResize);
       clearTimeout(resizeTimeout);
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
+      stop();
     };
   }, [speed, scale, color, noiseIntensity, rotation]);
 

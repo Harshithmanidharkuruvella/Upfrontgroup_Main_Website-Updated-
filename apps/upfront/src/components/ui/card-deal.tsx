@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 export type DealCard = {
   /** The card's face. It fills the card, so size type with container units (cqw) if you like. It's drawn twice:
@@ -37,8 +37,11 @@ type Props = {
   className?: string;
 };
 
-const SEG = 24; // strips per card, so the curl reads as one smooth bend
-const HALF = SEG / 2;
+// Strips per card, so the curl reads as one smooth bend.
+const SEG_WIDE = 24;
+/** Phones fly a flat card, which is far less work; so does Safari, which shows hairlines between the strips. */
+const strips = () =>
+  /Chrome\/|Firefox\//.test(navigator.userAgent) && !matchMedia("(max-width: 639px)").matches ? SEG_WIDE : 0;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -88,7 +91,7 @@ function Face({ card }: { card: DealCard }) {
 }
 
 /** One strip of a card: its slice of the face, and the next strip hinged on its far edge. */
-function Strip({ card, side, k }: { card: DealCard; side: 1 | -1; k: number }) {
+function Strip({ card, side, k, seg: SEG }: { card: DealCard; side: 1 | -1; k: number; seg: number }) {
   const a = side > 0 ? 0.5 + k / SEG : 0.5 - (k + 1) / SEG;
   const b = 1 - a - 1 / SEG;
   // Each strip overlaps its neighbours by a pixel, so no hairline shows between them.
@@ -119,9 +122,9 @@ function Strip({ card, side, k }: { card: DealCard; side: 1 | -1; k: number }) {
       >
         <Face card={card} />
       </div>
-      {k + 1 < HALF && (
+      {k + 1 < SEG / 2 && (
         <div className="absolute inset-0 [transform-style:preserve-3d]">
-          <Strip card={card} side={side} k={k + 1} />
+          <Strip card={card} side={side} k={k + 1} seg={SEG} />
         </div>
       )}
     </div>
@@ -151,6 +154,13 @@ export function CardDeal({
 }: Props) {
   const section = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const [seg, setSeg] = useState(strips);
+  useEffect(() => {
+    const query = matchMedia("(max-width: 639px)");
+    const update = () => setSeg(strips());
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   const settings = useRef({
     columns,
     aspect,
@@ -167,6 +177,9 @@ export function CardDeal({
     const sec = section.current!;
     const pane = panel.current!;
     const els = [...pane.querySelectorAll<HTMLDivElement>("[data-card]")];
+    const back = pane.querySelector<HTMLDivElement>("[data-back]")!;
+    const HALF = seg / 2;
+    const settled: string[] = [];
     const light = pane.querySelector<HTMLDivElement>("[data-light]")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const n = els.length;
@@ -240,7 +253,7 @@ export function CardDeal({
         ? 1
         : clamp((lead - rect.top) / Math.max(1, rect.height - H + lead));
       P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 7));
-      pane.style.setProperty("--p", P.toFixed(4));
+      back.style.setProperty("--p", P.toFixed(4));
 
       // One card after another: each starts STEP after the last and takes FLIGHT to land.
       // Each flight is long and the next starts well before it ends, so two cards are usually in the air.
@@ -251,7 +264,7 @@ export function CardDeal({
         (P - (START + FLIGHT * 0.8)) / (0.95 - (START + FLIGHT * 0.8)),
       );
       const pan = overflow * smooth(pt);
-      pane.style.setProperty("--pan", pan.toFixed(1));
+      back.style.setProperty("--pan", pan.toFixed(1));
 
       let landed = 0;
       els.forEach((el, i) => {
@@ -279,11 +292,17 @@ export function CardDeal({
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
         el.style.visibility = t <= 0 ? "hidden" : "visible";
 
+        landed += smooth(clamp((t - 0.6) / 0.4)) / n;
+        // A card waiting below or down for good only moves with the page; its face stays as it is.
+        const rest = t <= 0 ? "waiting" : run >= 1.4 ? "down" : "";
+        if (rest && settled[i] === rest) return;
+        settled[i] = rest;
+
         // Curled on its inner edge (the side facing the middle of the grid), bending away like a sheet caught by
         // the wind, and still a little curled until it's down.
-        const bend = reduced ? 0 : curl * (1 - t) ** 1.2;
-        const inner = bend / HALF;
-        const outer = (bend * 0.08) / HALF;
+        const bend = reduced || !seg ? 0 : curl * (1 - t) ** 1.2;
+        const inner = seg ? bend / HALF : 0;
+        const outer = seg ? (bend * 0.08) / HALF : 0;
         const flat = bend < 0.25;
         (el.children[0] as HTMLElement).style.visibility = flat ? "hidden" : "";
         (el.children[1] as HTMLElement).style.visibility = flat ? "" : "hidden";
@@ -305,9 +324,9 @@ export function CardDeal({
             : smooth(clamp(t / 0.55)) * (1 - smooth(clamp((run - 0.95) / 0.4)))
           ).toFixed(3),
         );
-        landed += smooth(clamp((t - 0.6) / 0.4)) / n;
       });
-      pane.style.setProperty("--form", landed.toFixed(3));
+      back.style.setProperty("--form", landed.toFixed(3));
+      light.style.setProperty("--form", landed.toFixed(3));
 
       // The light behind the grid: it follows the pointer once the cards are down, and rests in the middle when
       // the pointer is away.
@@ -372,7 +391,7 @@ export function CardDeal({
       pane.removeEventListener("pointermove", onMove);
       pane.removeEventListener("pointerleave", onLeave);
     };
-  }, [cards.length]);
+  }, [cards.length, seg]);
 
   return (
     <section
@@ -389,20 +408,20 @@ export function CardDeal({
             "--tint-ink": tintInk,
             "--shade": "#040a26",
             "--radius": `${radius}px`,
-            "--p": 0,
-            "--form": 0,
-            "--pan": 0,
           } as CSSProperties
         }
       >
-        {children}
+        {/* The changing numbers live here and on the light, not on the pane, so the cards are not restyled every frame. */}
+        <div data-back className="contents" style={{ "--p": 0, "--form": 0, "--pan": 0 } as CSSProperties}>
+          {children}
+        </div>
         {/* The light behind the grid: grows as the cards land, follows the pointer, shows through the gaps. */}
         <div
           data-light
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            opacity: "var(--form)",
+            opacity: "var(--form, 0)",
             background:
               "radial-gradient(circle 34vmax at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--tint) 90%, white) 0%, color-mix(in srgb, var(--tint) 45%, transparent) 38%, transparent 70%)",
           }}
@@ -423,8 +442,8 @@ export function CardDeal({
                 data-strips
                 className="absolute inset-0 [transform-style:preserve-3d]"
               >
-                <Strip card={card} side={1} k={0} />
-                <Strip card={card} side={-1} k={0} />
+                {seg > 0 && <Strip card={card} side={1} k={0} seg={seg} />}
+                {seg > 0 && <Strip card={card} side={-1} k={0} seg={seg} />}
               </div>
               <div
                 data-flat

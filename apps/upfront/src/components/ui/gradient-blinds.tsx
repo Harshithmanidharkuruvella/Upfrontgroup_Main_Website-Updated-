@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { runOnScreen } from '@/lib/run-on-screen';
 import { Renderer, Program, Mesh, Triangle } from 'ogl';
 import './gradient-blinds.css';
 
@@ -39,7 +40,6 @@ export const GradientBlinds = ({
   mixBlendMode = 'lighten'
 }: any) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const rafRef = useRef<number | null>(null);
   const programRef = useRef<Program | null>(null);
   const meshRef = useRef<Mesh | null>(null);
   const geometryRef = useRef<Triangle | null>(null);
@@ -53,7 +53,7 @@ export const GradientBlinds = ({
     if (!container) return;
 
     const renderer = new Renderer({
-      dpr: dpr ?? (typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1),
+      dpr: dpr ?? (typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 1.5) : 1),
       alpha: true,
       antialias: true
     });
@@ -272,7 +272,6 @@ void main() {
     canvas.addEventListener('pointermove', onPointerMove);
 
     const loop = (t: number) => {
-      rafRef.current = requestAnimationFrame(loop);
       uniforms.iTime.value = t * 0.001;
       if (mouseDampening > 0) {
         if (!lastTimeRef.current) lastTimeRef.current = t;
@@ -296,10 +295,12 @@ void main() {
         }
       }
     };
-    rafRef.current = requestAnimationFrame(loop);
+    loop(0); // Set up before it is needed, so scrolling to it never stalls.
+    lastTimeRef.current = 0;
+    const stop = runOnScreen(container, loop);
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      stop();
       canvas.removeEventListener('pointermove', onPointerMove);
       ro.disconnect();
       if (canvas.parentElement === container) {

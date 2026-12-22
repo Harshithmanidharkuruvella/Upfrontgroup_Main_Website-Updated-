@@ -1,368 +1,294 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useLocation } from "wouter";
-import { Building, Mail, Phone, MapPin, Send, CheckCircle2, ArrowRight, Globe } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useForm } from "react-hook-form";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useForm, type FieldError } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { MagneticButton } from "@/components/ui/magnetic-button";
+import { gsap } from "gsap";
+import { Letter } from "@/components/contact/letter";
+import Velaris from "@/components/ui/velaris";
+import { JOBS } from "@/lib/jobs";
+import { useScrollScene } from "@/hooks/use-scroll-scene";
+import { riseLetters, riseLines } from "@/lib/reveal";
 
-const contactSchema = z.object({
-  firstName: z.string().min(2, "First name is required"),
-  lastName: z.string().min(2, "Last name is required"),
-  email: z.string().email("Invalid email address"),
-  company: z.string().min(2, "Company / Startup name is required"),
-  roleType: z.string({ required_error: "Please select an inquiry type" }),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
+const contactSchema = z
+  .object({
+    firstName: z.string().min(2, "First name is required"),
+    lastName: z.string().min(2, "Last name is required"),
+    email: z.string().email("Invalid email address"),
+    company: z.string(),
+    roleType: z.string({ required_error: "Please select an inquiry type", invalid_type_error: "Please select an inquiry type" }),
+    message: z.string().min(10, "Message must be at least 10 characters"),
+  })
+  // Candidates may not have a company yet.
+  .refine(({ roleType, company }) => roleType === "candidate" || company.trim().length >= 2, {
+    path: ["company"],
+    message: "Company / Startup name is required",
+  });
+type ContactFields = z.infer<typeof contactSchema>;
 
-const LOCATIONS = [
-  {
-    city: "New York",
-    type: "Global Headquarters",
-    address: "100 Park Avenue, Suite 2400",
-    phone: "+1 (212) 555-0199",
-    email: "ny@upfront.com"
-  },
-  {
-    city: "London",
-    type: "EMEA Region",
-    address: "1 Canada Square, Canary Wharf",
-    phone: "+44 20 7946 0958",
-    email: "london@upfront.com"
-  },
-  {
-    city: "Singapore",
-    type: "APAC Region",
-    address: "8 Marina View, Asia Square",
-    phone: "+65 6789 0199",
-    email: "singapore@upfront.com"
-  }
-];
+const PITCH_EMAIL = "buildwithupfront@gmail.com";
+const PITCH_ENDPOINT = `https://formsubmit.co/ajax/${PITCH_EMAIL}`;
+
+const INQUIRY_LABELS: Record<string, string> = {
+  equity: "Founder: I want an Equity Partner",
+  retainer: "Founder: I need Retainer Support",
+  candidate: "Candidate: Exploring Open Roles",
+  media: "Media / Press Inquiry",
+  other: "Other",
+};
+
+const FIELD =
+  "w-full rounded-2xl border border-[#0a1f2e]/25 bg-white px-5 text-lg text-[#0a1f2e] outline-none transition-[border-color,box-shadow] focus:border-[#1e4855] focus:shadow-[0_0_0_4px_rgba(47,122,145,0.22)] aria-[invalid=true]:border-[#a3271f]";
+
+function Field({ id, label, error, children }: { id: string; label: string; error?: FieldError; children: ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block font-medium">
+        {label}
+      </label>
+      {children}
+      {error && (
+        <p id={`${id}-error`} className="mt-2 text-sm text-[#a3271f]">
+          {error.message}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function buildIntro(root: HTMLElement) {
+  const q = gsap.utils.selector(root);
+  riseLetters(q("h1")[0], { delay: 0.25, stagger: 0.05 });
+  riseLines(q("[data-intro]")[0], { delay: 0.7 });
+  gsap.from(q("[data-panel]"), { y: 80, opacity: 0, duration: 1.3, delay: 0.3, ease: "expo.out" });
+}
 
 export default function Contact() {
+  const ref = useRef<HTMLElement>(null);
+  const still = Boolean(useReducedMotion());
   const [isSuccess, setIsSuccess] = useState(false);
-  const [_, setLocation] = useLocation();
+  const [sendFailed, setSendFailed] = useState(false);
+  const [jobName, setJobName] = useState("");
+  useScrollScene(ref, buildIntro);
 
-  const form = useForm<z.infer<typeof contactSchema>>({
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    reset,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<ContactFields>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      company: "",
-      message: "",
-    },
+    defaultValues: { firstName: "", lastName: "", email: "", company: "", message: "" },
   });
 
+  // Arriving from a role on the Careers page.
   useEffect(() => {
-    const search = window.location.search;
-    if (search.includes('job=')) {
-      form.setValue("roleType", "candidate");
-    }
-  }, [form]);
+    const id = new URLSearchParams(window.location.search).get("job");
+    if (!id) return;
+    const job = JOBS.find((item) => item.id === id);
+    setValue("roleType", "candidate");
+    if (job) setJobName(`${job.title}, ${job.company}`);
+  }, [setValue]);
 
-  const onSubmit = (data: z.infer<typeof contactSchema>) => {
-    console.log(data);
-    setTimeout(() => {
+  const values = watch();
+  const candidate = values.roleType === "candidate";
+  const filled = [values.roleType, values.firstName, values.lastName, values.email, values.message].filter(Boolean).length / 5;
+  const describe = (name: keyof ContactFields) => ({
+    id: name,
+    "aria-invalid": Boolean(errors[name]),
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+  });
+
+  const onSubmit = async (data: z.infer<typeof contactSchema>) => {
+    setSendFailed(false);
+    const inquiry = INQUIRY_LABELS[data.roleType] ?? data.roleType;
+    const person = `${data.firstName} ${data.lastName}`;
+    const role = data.roleType === "candidate" ? jobName : "";
+    const subject =
+      data.roleType === "candidate" ? `New application: ${role || "General"} (${person})` : `New pitch: ${data.company} (${person})`;
+    try {
+      const response = await fetch(PITCH_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({
+          _subject: subject,
+          _replyto: data.email,
+          _template: "table",
+          Name: person,
+          email: data.email,
+          Startup: data.company || "Not given",
+          Inquiry: inquiry,
+          ...(role && { Role: role }),
+          Message: data.message,
+        }),
+      });
+      const result = await response.json();
+      // The service can answer 200 with success "false", so check both.
+      if (!response.ok || String(result.success) !== "true") {
+        throw new Error(result.message ?? `Request failed (${response.status})`);
+      }
       setIsSuccess(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 800);
+      window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+    } catch (error) {
+      console.error("Contact form was not sent:", error);
+      setSendFailed(true);
+    }
   };
 
   return (
-    <div className="w-full bg-background overflow-hidden">
-      
-      {/* Main Split Section */}
-      <section className="min-h-screen grid lg:grid-cols-2 pt-20">
-        
-        {/* Left: Dramatic Dark Panel */}
-        <div className="dark bg-[#0a1f2e] text-foreground p-12 md:p-24 flex flex-col justify-center relative overflow-hidden clip-diagonal lg:clip-none pb-32 lg:pb-24">
-          <div className="absolute inset-0">
-            <img 
-              src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
-              alt="Workspace" 
-              className="w-full h-full object-cover opacity-10 mix-blend-screen"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0a1f2e] to-transparent" />
-          </div>
-          <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-accent/20 rounded-full blur-[100px] mix-blend-screen pointer-events-none z-0" />
-          
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative z-10 max-w-xl"
-          >
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-12">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              <span className="text-sm font-medium tracking-wide uppercase text-white/80">Always Building</span>
-            </div>
+    <section ref={ref} data-tone="dark" className="relative w-full bg-[#04101a] text-white">
+      <div aria-hidden className="absolute inset-0 overflow-clip">
+        <div className="sticky top-0 h-svh">
+          <Velaris bg="#04101a" colors={["#2f7a91", "#1e4855", "#12394a", "#04101a"]} speed={1.2} grain={0.25} height="100%" />
+        </div>
+      </div>
 
-            <motion.h1 
-              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="text-6xl md:text-8xl font-display font-bold leading-none tracking-tighter mb-8"
+      <div className="container relative mx-auto grid gap-10 px-6 pb-24 pt-32 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pb-32 xl:gap-20">
+        {/* The letter stays in view while the form is filled in. */}
+        <div className="flex flex-col lg:sticky lg:top-32 lg:h-[calc(100svh-10rem)] lg:self-start">
+          <h1 className="font-display relative z-10 whitespace-nowrap text-[clamp(3.6rem,min(7.4vw,15svh),8rem)] font-bold leading-[0.9] tracking-[-0.05em]">
+            Let&rsquo;s Build.
+          </h1>
+          <p data-intro className="relative z-10 mt-5 max-w-md leading-relaxed text-white/85 md:text-lg">
+            Initiate a conversation with our partnership team regarding your startup vision, or explore internal roles.
+          </p>
+          <Letter
+            text={{ name: `${values.firstName} ${values.lastName}`.trim(), company: values.company, message: values.message }}
+            progress={filled}
+            sent={isSuccess}
+            still={still}
+            className="pointer-events-none -mx-6 h-[44svh] min-h-64 lg:-mb-6 lg:-ml-16 lg:-mr-10 lg:-mt-20 lg:h-auto lg:min-h-0 lg:flex-1"
+          />
+          <p className="relative z-10 mt-4">
+            <span className="block text-white/85">Founders &amp; Partners</span>
+            <a
+              href={`mailto:${PITCH_EMAIL}`}
+              className="inline-flex min-h-11 items-center break-all font-display text-xl font-bold underline decoration-white/40 underline-offset-[6px] transition-colors hover:decoration-white md:text-2xl"
             >
-              Let's <br/><span className="text-accent italic font-light">Build.</span>
-            </motion.h1>
-            
-            <p className="text-xl text-white/60 font-light leading-relaxed mb-16 max-w-md">
-              Initiate a conversation with our partnership team regarding your startup vision, or explore internal roles.
-            </p>
-
-            <div className="space-y-8">
-              <div className="flex items-start gap-6 group">
-                <div className="w-12 h-12 bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-accent transition-colors rounded-full">
-                  <Mail className="w-5 h-5 text-white/60 group-hover:text-accent transition-colors" />
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-accent uppercase tracking-widest mb-1">Founders & Partners</div>
-                  <a href="mailto:build@upfront.com" className="text-xl font-display text-white hover:text-accent transition-colors">build@upfront.com</a>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-6 group">
-                <div className="w-12 h-12 bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-accent transition-colors rounded-full">
-                  <Phone className="w-5 h-5 text-white/60 group-hover:text-accent transition-colors" />
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-accent uppercase tracking-widest mb-1">Global Desk</div>
-                  <a href="tel:+12125550199" className="text-xl font-display text-white hover:text-accent transition-colors">+1 (212) 555-0199</a>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+              {PITCH_EMAIL}
+            </a>
+          </p>
         </div>
 
-        {/* Right: Form Panel */}
-        <div className="bg-white p-12 md:p-24 flex flex-col justify-center relative min-h-[800px]">
-          <div className="absolute inset-0 pattern-dots opacity-[0.03]" />
-          
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative z-10 max-w-xl w-full mx-auto lg:mx-0"
-          >
-            <AnimatePresence mode="wait">
-              {isSuccess ? (
-                <motion.div
-                  key="success"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  className="bg-secondary p-12 text-center border border-border flex flex-col items-center rounded-3xl"
-                >
-                  <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center mb-8 shadow-sm border border-border">
-                    <CheckCircle2 className="w-12 h-12 text-accent" />
-                  </div>
-                  <h3 className="text-4xl font-display font-bold mb-4 text-primary">Inquiry Received.</h3>
-                  <p className="text-lg text-muted-foreground leading-relaxed mb-10">
-                    Thank you for reaching out to UpFront. A senior builder or partner will review your details and contact you within 24 business hours.
-                  </p>
-                  <Button 
-                    onClick={() => { setIsSuccess(false); form.reset(); }} 
-                    className="h-14 px-8 bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold text-base transition-colors rounded-full"
-                  >
-                    Submit Another Inquiry
-                  </Button>
-                </motion.div>
-              ) : (
-                <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                  <div className="mb-10">
-                    <h2 className="text-3xl font-display font-bold text-primary mb-3">Start the Conversation</h2>
-                    <p className="text-muted-foreground">All details regarding unreleased startups are kept strictly confidential.</p>
-                  </div>
-
-                  <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-                      
-                      <div className="grid grid-cols-2 gap-6">
-                        <FormField
-                          control={form.control}
-                          name="firstName"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs font-bold uppercase tracking-widest text-muted-foreground">First Name</FormLabel>
-                              <FormControl>
-                                <Input className="h-14 bg-secondary/50 border-transparent focus-visible:border-accent rounded-xl px-4" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name="lastName"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Last Name</FormLabel>
-                              <FormControl>
-                                <Input className="h-14 bg-secondary/50 border-transparent focus-visible:border-accent rounded-xl px-4" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
-
-                      <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Email</FormLabel>
-                            <FormControl>
-                              <Input type="email" className="h-14 bg-secondary/50 border-transparent focus-visible:border-accent rounded-xl px-4" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="company"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Company / Ideal Name</FormLabel>
-                            <FormControl>
-                              <Input className="h-14 bg-secondary/50 border-transparent focus-visible:border-accent rounded-xl px-4" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="roleType"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Nature of Inquiry</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
-                              <FormControl>
-                                <SelectTrigger className="h-14 bg-secondary/50 border-transparent focus:border-accent rounded-xl px-4">
-                                  <SelectValue placeholder="Select an option" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent className="rounded-xl border-border">
-                                <SelectItem value="equity">Founder: I want an Equity Partner</SelectItem>
-                                <SelectItem value="retainer">Founder: I need Retainer Support</SelectItem>
-                                <SelectItem value="candidate">Candidate: Exploring Open Roles</SelectItem>
-                                <SelectItem value="media">Media / Press Inquiry</SelectItem>
-                                <SelectItem value="other">Other</SelectItem>
-                              </SelectContent>
-                            </Select>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="message"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Message Details</FormLabel>
-                            <FormControl>
-                              <Textarea 
-                                className="min-h-[160px] bg-secondary/50 border-transparent focus-visible:border-accent rounded-xl p-4 resize-none" 
-                                {...field} 
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <MagneticButton className="w-full">
-                        <Button 
-                          type="submit" 
-                          className="w-full h-16 bg-primary text-white font-bold text-lg hover:bg-accent transition-colors rounded-full group relative overflow-hidden"
-                          disabled={form.formState.isSubmitting}
-                        >
-                          <div className="absolute inset-0 w-0 bg-accent transition-all duration-[250ms] ease-out group-hover:w-full" />
-                          <span className="relative flex items-center justify-center gap-3">
-                            {form.formState.isSubmitting ? (
-                              "Sending..."
-                            ) : (
-                              <>Submit Details <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" /></>
-                            )}
-                          </span>
-                        </Button>
-                      </MagneticButton>
-                    </form>
-                  </Form>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Global Offices */}
-      <section className="py-32 bg-secondary border-t border-border">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-20 max-w-3xl mx-auto">
-            <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">Our Presence</h2>
-            <motion.h3 
-              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              viewport={{ once: true }}
-              className="text-4xl md:text-5xl font-display font-bold text-primary"
-            >
-              Global Offices.
-            </motion.h3>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {LOCATIONS.map((loc, i) => (
+        <div
+          data-panel
+          data-tone="light"
+          className="rounded-[1.75rem] bg-[linear-gradient(170deg,#ffffff,#e3f1f6)] px-6 py-9 text-[#0a1f2e] md:rounded-[2.5rem] md:p-12 lg:min-h-[calc(100svh-10rem)]"
+        >
+          <AnimatePresence mode="wait">
+            {isSuccess ? (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.08, duration: 0.5 }}
-                viewport={{ once: true }}
-                className="bg-white p-10 border border-border group hover-glow relative overflow-hidden rounded-2xl"
+                key="success"
+                role="status"
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="flex min-h-[60svh] flex-col justify-center"
               >
-                <div className="absolute top-0 left-0 w-full h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
-                
-                <div className="w-12 h-12 bg-secondary flex items-center justify-center mb-8 border border-border rounded-xl">
-                  <Globe className="w-6 h-6 text-primary" />
-                </div>
-                
-                <h4 className="text-3xl font-display font-bold text-primary mb-2">{loc.city}</h4>
-                <div className="text-xs font-bold text-accent uppercase tracking-widest mb-8">{loc.type}</div>
-                
-                <div className="space-y-4 text-muted-foreground">
-                  <p className="flex items-start">
-                    <MapPin className="w-5 h-5 mr-3 text-primary flex-shrink-0" />
-                    <span>{loc.address}</span>
-                  </p>
-                  <p className="flex items-center">
-                    <Phone className="w-5 h-5 mr-3 text-primary flex-shrink-0" />
-                    <span>{loc.phone}</span>
-                  </p>
-                  <p className="flex items-center">
-                    <Mail className="w-5 h-5 mr-3 text-primary flex-shrink-0" />
-                    <span>{loc.email}</span>
-                  </p>
-                </div>
+                <h2 className="font-display text-[clamp(2.75rem,5.5vw,5rem)] font-bold leading-[0.95] tracking-[-0.045em]">
+                  Inquiry Received.
+                </h2>
+                <p className="mt-7 max-w-lg text-lg leading-relaxed">
+                  Thank you for reaching out to UpFront. A senior builder or partner will review your details and contact you
+                  within 24 business hours.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsSuccess(false);
+                    reset();
+                  }}
+                  className="mt-10 h-14 self-start rounded-full bg-[#0a1f2e] px-8 font-bold text-white transition-colors hover:bg-[#1e4855]"
+                >
+                  Submit Another Inquiry
+                </button>
               </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+            ) : (
+              <motion.div key="form" exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+                <h2 className="font-display text-[clamp(2.1rem,3.6vw,3.4rem)] font-bold leading-none tracking-[-0.04em]">
+                  Start the Conversation
+                </h2>
+                <p className="mt-4 leading-relaxed">
+                  All details regarding unreleased startups are kept strictly confidential.
+                </p>
 
-    </div>
+                <form noValidate onSubmit={handleSubmit(onSubmit)} className="mt-9 grid gap-6">
+                  <fieldset aria-describedby={errors.roleType ? "roleType-error" : undefined}>
+                    <legend className="mb-3 font-medium">Nature of Inquiry</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {Object.entries(INQUIRY_LABELS).map(([value, label]) => (
+                        <label
+                          key={value}
+                          className="flex min-h-11 cursor-pointer items-center rounded-3xl bg-[#cfe6ee] px-5 py-2 font-medium leading-snug transition-colors hover:bg-[#a7d9e8] has-checked:bg-[#0a1f2e] has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#1e4855]"
+                        >
+                          <input type="radio" value={value} className="sr-only" {...register("roleType")} />
+                          {label}
+                        </label>
+                      ))}
+                    </div>
+                    {errors.roleType && (
+                      <p id="roleType-error" className="mt-2 text-sm text-[#a3271f]">
+                        {errors.roleType.message}
+                      </p>
+                    )}
+                  </fieldset>
+
+                  {candidate && jobName && (
+                    <p className="rounded-2xl bg-[#cfe6ee] px-5 py-4 leading-relaxed">
+                      Applying for <b>{jobName}</b>
+                    </p>
+                  )}
+
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <Field id="firstName" label="First Name" error={errors.firstName}>
+                      <input autoComplete="given-name" className={`${FIELD} h-14`} {...describe("firstName")} {...register("firstName")} />
+                    </Field>
+                    <Field id="lastName" label="Last Name" error={errors.lastName}>
+                      <input autoComplete="family-name" className={`${FIELD} h-14`} {...describe("lastName")} {...register("lastName")} />
+                    </Field>
+                  </div>
+                  <Field id="email" label="Email" error={errors.email}>
+                    <input type="email" autoComplete="email" className={`${FIELD} h-14`} {...describe("email")} {...register("email")} />
+                  </Field>
+                  <Field
+                    id="company"
+                    label={candidate ? "Current company (optional)" : "Company / Startup Name"}
+                    error={errors.company}
+                  >
+                    <input autoComplete="organization" className={`${FIELD} h-14`} {...describe("company")} {...register("company")} />
+                  </Field>
+                  <Field id="message" label="Message Details" error={errors.message}>
+                    <textarea rows={5} className={`${FIELD} resize-y py-4 leading-relaxed`} {...describe("message")} {...register("message")} />
+                  </Field>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="group flex h-16 w-full items-center justify-center gap-3 rounded-full bg-[#0a1f2e] text-lg font-bold text-white transition-colors hover:bg-[#1e4855] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1e4855] disabled:cursor-wait disabled:bg-[#1e4855]"
+                  >
+                    {isSubmitting ? "Sending..." : "Submit Details"}
+                    {!isSubmitting && <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />}
+                  </button>
+                  {sendFailed && (
+                    <p role="alert" className="leading-relaxed text-[#a3271f]">
+                      Your message was not sent. Please try again, or email us at{" "}
+                      <a href={`mailto:${PITCH_EMAIL}`} className="break-all font-bold underline">
+                        {PITCH_EMAIL}
+                      </a>
+                      .
+                    </p>
+                  )}
+                </form>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
   );
 }

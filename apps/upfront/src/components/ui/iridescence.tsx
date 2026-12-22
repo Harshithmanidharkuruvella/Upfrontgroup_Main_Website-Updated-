@@ -1,5 +1,6 @@
 import { Renderer, Program, Mesh, Color, Triangle } from 'ogl';
 import { useEffect, useRef } from 'react';
+import { runOnScreen } from '@/lib/run-on-screen';
 
 import './iridescence.css';
 
@@ -109,15 +110,13 @@ export default function Iridescence({
     });
 
     const mesh = new Mesh(gl, { geometry, program });
-    let animateId: number;
-
     function update(t: number) {
-      animateId = requestAnimationFrame(update);
       program.uniforms.uTime.value = t * 0.001;
       renderer.render({ scene: mesh });
     }
-    animateId = requestAnimationFrame(update);
     ctn.appendChild(gl.canvas);
+    update(0); // Set up before it is needed, so scrolling to it never stalls.
+    const stop = runOnScreen(ctn, update);
 
     function handleMouseMove(e: MouseEvent) {
       const rect = ctn.getBoundingClientRect();
@@ -132,7 +131,7 @@ export default function Iridescence({
     }
 
     return () => {
-      cancelAnimationFrame(animateId);
+      stop();
       ro.disconnect();
       if (mouseReact) {
         ctn.removeEventListener('mousemove', handleMouseMove);

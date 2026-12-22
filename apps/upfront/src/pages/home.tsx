@@ -98,13 +98,12 @@ const StatCounter = ({ end, suffix }: { end: number, suffix: string }) => {
 export default function Home() {
   const { scrollY } = useScroll();
   const heroTextY = useTransform(scrollY, [0, 1000], [0, 150]);
-  const skyscraperY = useTransform(scrollY, [1500, 3000], [0, 150]);
 
   return (
     <div className="w-full overflow-hidden bg-background">
       
       {/* 1. HERO SECTION */}
-      <section className="dark relative min-h-[100dvh] flex items-center bg-[#0a1f2e] text-foreground pt-24 pb-12 overflow-hidden">
+      <section className="dark relative min-h-[100svh] flex items-center bg-[#0a1f2e] text-foreground pt-24 pb-12 overflow-hidden">
         {/* Silk Background Component - Main Layer */}
         <div className="absolute inset-0 w-full h-full">
           <Silk
@@ -132,7 +131,7 @@ export default function Home() {
         {/* Subtle gradient overlay for depth */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40" />
 
-        <div className="container mx-auto px-6 relative z-10 flex items-center justify-center min-h-[100dvh]">
+        <div className="container mx-auto px-6 relative z-10 flex items-center justify-center min-h-[100svh]">
           
           <motion.div className="text-center max-w-5xl" style={{ y: heroTextY }}>
             <motion.h1 
@@ -201,8 +200,8 @@ export default function Home() {
             {STATS.map((stat, i) => (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ delay: i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 className={`relative px-8 group ${i !== STATS.length - 1 ? 'lg:border-r border-border' : ''}`}
@@ -236,8 +235,8 @@ export default function Home() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="text-center mb-20">
             <motion.div 
-              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               viewport={{ once: true }}
             >
@@ -263,7 +262,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mt-16"
           >
-            <Link href="/services" className="group inline-flex items-center gap-3 text-lg font-bold text-accent hover:text-primary transition-colors">
+            <Link href="/services" className="group inline-flex min-h-11 items-center gap-3 text-lg font-bold text-accent hover:text-primary transition-colors">
               View All Capabilities
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
@@ -280,7 +279,7 @@ export default function Home() {
           <div className="mx-auto max-w-5xl rounded-[2rem] border border-primary/10 bg-gradient-to-br from-[#091826] via-[#0f2434] to-[#132f42] px-8 py-12 text-white shadow-[0_40px_100px_-50px_rgba(10,31,46,0.65)] md:px-12 md:py-16">
             <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
               <div>
-                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-accent/70">Next Step</p>
+                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#a7d9e8]">Next Step</p>
                 <h2 className="max-w-3xl text-4xl font-display font-bold leading-tight md:text-5xl">
                   If the idea is real, the first conversation should feel clear.
                 </h2>
@@ -316,8 +315,8 @@ export default function Home() {
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-20">
             <motion.h2 
-              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               viewport={{ once: true }}
               className="text-4xl md:text-5xl font-display font-bold text-primary mb-6"

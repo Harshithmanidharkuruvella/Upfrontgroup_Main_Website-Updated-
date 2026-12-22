@@ -121,14 +121,8 @@ export default function Privacy() {
             <div className="mt-16 pt-8 border-t border-border">
               <h3 className="text-xl font-display font-bold text-primary mb-4">Contact Us</h3>
               <p className="text-muted-foreground">
-                If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact our Data Protection Officer at <a href="mailto:privacy@upfront.com" className="text-primary font-bold hover:text-accent transition-colors">privacy@upfront.com</a> or via mail at:
+                If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact our Data Protection Officer at <a href="mailto:privacy@upfront.com" className="text-primary font-bold hover:text-accent transition-colors">privacy@upfront.com</a>.
               </p>
-              <address className="not-italic mt-4 text-muted-foreground">
-                UpFront<br />
-                Attn: Legal & Compliance<br />
-                100 Park Avenue, Suite 2400<br />
-                New York, NY 10017
-              </address>
             </div>
 
           </div>

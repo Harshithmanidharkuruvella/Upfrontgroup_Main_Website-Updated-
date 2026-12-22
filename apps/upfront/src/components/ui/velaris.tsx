@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { pixelBudget } from "@/lib/pixel-budget";
 import { cn } from "@/lib/utils";
 
 const vertexShaderGLSL = `
@@ -169,8 +170,10 @@ const Velaris = ({
       new Float32Array(colorsKey.split(",").slice(0, 4).flatMap(hexToRgb)),
     );
 
+    // Soft light and grain: more pixels than this add work, not detail.
+    const budget = pixelBudget(1.25, () => resize());
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio, 2);
+      const dpr = budget.ratio;
       canvas.width = container.clientWidth * dpr;
       canvas.height = container.clientHeight * dpr;
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -182,6 +185,7 @@ const Velaris = ({
     let raf = 0;
     let visible = true;
     const render = (t: number) => {
+      budget.tick(t);
       gl.uniform2f(locs.res, canvas.width, canvas.height);
       gl.uniform1f(locs.time, t * 0.001 * speed);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

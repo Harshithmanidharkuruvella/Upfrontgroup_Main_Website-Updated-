@@ -1,9 +1,11 @@
-import BeamWordmarkFooter from "@/components/ui/beam-wordmark-footer";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Linkedin, Twitter, Instagram, ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { MagneticButton } from "@/components/ui/magnetic-button";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
+import { useBackdropTone } from "@/hooks/use-backdrop-tone";
+import Footer from "./footer";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { scrollYProgress } = useScroll();
@@ -14,20 +16,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   });
 
   const [location] = useLocation();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const barRef = useRef<HTMLDivElement>(null);
+  const backdropTone = useBackdropTone(barRef, location);
+  // The open phone menu covers the page in dark teal.
+  const tone = mobileMenuOpen ? "on-dark" : backdropTone;
+  const lightText = tone !== "on-light";
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    window.scrollTo(0, 0);
   }, [location]);
 
   const links = [
@@ -38,7 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="flex flex-col min-h-[100dvh] bg-background text-foreground selection:bg-accent selection:text-white">
+    <div className="flex flex-col min-h-svh bg-background text-foreground selection:bg-accent selection:text-white">
       {/* Scroll Progress Bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-[2px] bg-accent z-[60] origin-left"
@@ -49,46 +46,42 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <header className="fixed top-6 left-0 right-0 z-50 px-6">
         <div className="container mx-auto">
           <motion.div
+            ref={barRef}
             initial={{ y: -100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative rounded-full transition-all duration-500 ${
-              scrolled 
-                ? "bg-background/70 backdrop-blur-2xl border border-border/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.12)]" 
-                : "bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_0_rgba(255,255,255,0.1)]"
-            }`}
+            className="relative rounded-full"
           >
-            {/* Glassmorphism shine effect */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-50 pointer-events-none" />
-            
+            <LiquidGlass tone={tone} />
+
             <div className="relative flex items-center justify-between px-8 py-4">
               <Link href="/" className="flex items-center group h-10 w-32 justify-center">
                 <img 
                   src="/logo.png" 
                   alt="UpFront Executive Search" 
-                  className={`max-h-full scale-[2.7] origin-center drop-shadow-md transition-transform duration-300 group-hover:scale-[2.85] ${
-                    scrolled ? "opacity-100" : "brightness-0 invert opacity-90"
+                  className={`max-h-full scale-[2.7] origin-center transition-[scale,filter] duration-300 group-hover:scale-[2.85] ${
+                    lightText ? "brightness-0 invert" : ""
                   }`}
                   style={{ objectFit: 'contain' }}
                 />
               </Link>
 
-              <nav className="hidden md:flex items-center gap-8">
+              <nav className="hidden md:flex items-center gap-5 lg:gap-8">
                 {links.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
                     className={`relative text-sm font-semibold tracking-wide uppercase transition-colors group ${
-                      location === link.href 
-                        ? scrolled ? "text-foreground" : "text-white"
-                        : scrolled ? "text-muted-foreground hover:text-foreground" : "text-white/70 hover:text-white"
+                      lightText
+                        ? location === link.href ? "text-white" : "text-white/85 hover:text-white"
+                        : location === link.href ? "text-[#0a1f2e]" : "text-[#1e4855] hover:text-[#0a1f2e]"
                     }`}
                   >
                     {link.label}
                     {location === link.href && (
                       <motion.div
                         layoutId="navbar-indicator"
-                        className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accent rounded-full"
+                        className="absolute -bottom-1 left-0 right-0 h-0.5 bg-current rounded-full"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -100,7 +93,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <MagneticButton>
                   <Link 
                     href="/contact" 
-                    className={`group relative inline-flex h-11 items-center justify-center rounded-full px-8 text-sm font-bold overflow-hidden shadow-lg transition-all duration-300 ${scrolled ? 'bg-primary text-primary-foreground hover:bg-accent' : 'bg-white/15 text-white backdrop-blur-md border border-white/30 hover:bg-white/25'}`}
+                    className={`group relative inline-flex h-11 items-center justify-center rounded-full px-6 text-sm lg:px-8 font-bold overflow-hidden shadow-lg transition-all duration-300 ${lightText ? 'bg-[#a7d9e8] text-[#0a1f2e] hover:bg-white' : 'bg-[#1e4855] text-white hover:bg-[#0a1f2e]'}`}
                   >
                     <span className="relative flex items-center gap-2">
                       Contact Us <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -110,9 +103,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </div>
 
               <button
-                className={`md:hidden p-2 z-50 relative rounded-full transition-colors ${
-                  scrolled ? "text-foreground" : "text-white"
-                }`}
+                className={`md:hidden p-2 z-50 relative rounded-full transition-colors ${lightText ? "text-white" : "text-[#0a1f2e]"}`}
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
                 {mobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
@@ -142,7 +135,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 >
                   <Link
                     href={link.href}
-                    className="text-5xl font-display font-bold text-primary-foreground hover:text-accent transition-colors"
+                    className="text-5xl font-display font-bold text-primary-foreground hover:text-[#a7d9e8] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -154,7 +147,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 transition={{ delay: 0.6 }}
                 className="mt-8 pt-8 border-t border-white/20"
               >
-                <Link href="/contact" className="text-3xl font-display font-bold text-accent flex items-center gap-4">
+                <Link href="/contact" className="text-3xl font-display font-bold text-[#a7d9e8] flex items-center gap-4">
                   Partner With Us <ArrowUpRight className="w-8 h-8" />
                 </Link>
               </motion.div>
@@ -167,62 +160,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      {/* Footer */}
-      <BeamWordmarkFooter
-        brand="UpFront"
-        company="UpFront Group"
-        credits={[]}
-        background="#000000"
-        ink="#e6f6fb"
-        muted="#7d8c93"
-        accent="#9fd3e3"
-        wordTop="#1e4855"
-        wordFoot="#000000"
-        wordWeight={700}
-        logo="/logo.png"
-        topSlot={
-          <div className="bwf-top">
-            <div>
-              <h3>
-                Ready to build with <span>signal</span>?
-              </h3>
-              <p>Tell us what you are building and where you are stuck. We will tell you quickly if there is a fit.</p>
-            </div>
-            <a className="bwf-cta" href="/contact">
-              Start the conversation
-              <svg viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-          </div>
-        }
-        fontSans='"Outfit", ui-sans-serif, system-ui, sans-serif'
-        socials={[
-          { label: "LinkedIn", href: "#", icon: "linkedin" },
-          { label: "Instagram", href: "#", icon: "instagram" },
-          { label: "YouTube", href: "#", icon: "youtube" },
-        ]}
-        columns={[
-          {
-            title: "Services",
-            links: [
-              { label: "Technology & Product", href: "/services" },
-              { label: "Marketing & Growth", href: "/services" },
-              { label: "Design & Branding", href: "/services" },
-              { label: "Business Strategy", href: "/services" },
-            ],
-          },
-          {
-            title: "Company",
-            links: [
-              { label: "About Us", href: "/about" },
-              { label: "Our Clients", href: "/clients" },
-              { label: "Careers", href: "/careers" },
-              { label: "Contact", href: "/contact" },
-            ],
-          },
-        ]}
-      />
+      <Footer />
     </div>
   );
 }

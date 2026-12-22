@@ -209,7 +209,7 @@ export function UpFrontMethodSection() {
           {/* Aurora rising from behind the horizon */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[-10%] h-[calc(110%+260px)] w-[min(1500px,240vw)] -translate-x-1/2"
+            className="pointer-events-none absolute left-1/2 top-[-10%] h-[calc(110%+260px)] w-[min(1500px,240vw)] -translate-x-1/2 opacity-45 md:opacity-100"
             style={{
               maskImage: "radial-gradient(ellipse 50% 60% at 50% 75%, black 20%, transparent 75%)",
               WebkitMaskImage: "radial-gradient(ellipse 50% 60% at 50% 75%, black 20%, transparent 75%)",
@@ -229,7 +229,7 @@ export function UpFrontMethodSection() {
             }}
           >
             <div
-              className="absolute inset-0 rounded-full p-px animate-[spin_28s_linear_infinite]"
+              className="absolute inset-0 hidden rounded-full p-px md:block animate-[spin_28s_linear_infinite]"
               style={{
                 background:
                   "conic-gradient(from 0deg, transparent 0deg, transparent 330deg, #e6f6fb 350deg, transparent 360deg)",
@@ -242,8 +242,8 @@ export function UpFrontMethodSection() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE }}
             viewport={{ once: true }}
             className="relative"
@@ -258,7 +258,7 @@ export function UpFrontMethodSection() {
                 signal.
               </span>
             </h2>
-            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/60 md:text-xl">
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/90 md:text-xl md:text-white/75">
               This is not an agency handoff. It is a deliberate partnership model designed to sharpen decisions,
               create clarity, and build the right engine before chasing growth.
             </p>

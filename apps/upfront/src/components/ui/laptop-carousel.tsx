@@ -130,7 +130,7 @@ export function LaptopCarousel({ services }: { services: ServiceSlide[] }) {
                   {/* Top row: number + nav */}
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <span className="text-accent text-2xl sm:text-3xl md:text-5xl font-display font-bold leading-none">
+                      <span className="text-[#a7d9e8] text-2xl sm:text-3xl md:text-5xl font-display font-bold leading-none">
                         {service.num}
                       </span>
                       <div className="w-6 sm:w-8 md:w-12 h-px bg-white/20" />
@@ -138,13 +138,15 @@ export function LaptopCarousel({ services }: { services: ServiceSlide[] }) {
                     <div className="flex gap-1.5">
                       <button
                         onClick={handlePrev}
-                        className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white/40 transition-colors"
+                        aria-label="Previous service"
+                        className="relative before:absolute before:-inset-2 before:content-[''] w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white/40 transition-colors"
                       >
                         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
                       </button>
                       <button
                         onClick={handleNext}
-                        className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white/40 transition-colors"
+                        aria-label="Next service"
+                        className="relative before:absolute before:-inset-2 before:content-[''] w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white/40 transition-colors"
                       >
                         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
                       </button>
@@ -153,7 +155,7 @@ export function LaptopCarousel({ services }: { services: ServiceSlide[] }) {
 
                   {/* Center: icon + title + desc */}
                   <div className="flex-1 flex flex-col justify-center py-2 sm:py-4 md:py-6">
-                    <Icon className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-accent mb-3 sm:mb-4 md:mb-6" strokeWidth={1.5} />
+                    <Icon className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-[#a7d9e8] mb-3 sm:mb-4 md:mb-6" strokeWidth={1.5} />
                     
                     <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-[2.5rem] font-display font-bold text-white leading-tight mb-2 sm:mb-3 md:mb-5">
                       {service.title}
@@ -170,9 +172,10 @@ export function LaptopCarousel({ services }: { services: ServiceSlide[] }) {
                       <button
                         key={i}
                         onClick={() => handleDotClick(i)}
-                        className={`h-1 rounded-full transition-all duration-300 ${
+                        aria-label={`Show service ${i + 1}`}
+                        className={`relative before:absolute before:-inset-x-1 before:-inset-y-4 before:content-[''] h-1 rounded-full transition-all duration-300 ${
                           i === current
-                            ? "w-6 sm:w-8 bg-accent"
+                            ? "w-6 sm:w-8 bg-[#a7d9e8]"
                             : "w-2 sm:w-3 bg-white/15 hover:bg-white/30"
                         }`}
                       />
