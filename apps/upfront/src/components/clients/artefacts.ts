@@ -256,13 +256,19 @@ export function cards(): Artefact {
 
   const coin = turned([[0, 0.035], [0.25, 0.035], [0.27, 0.05, 0.01], [0.33, 0.05, 0.02], [0.33, -0.05, 0.02], [0.27, -0.05, 0.01], [0.25, -0.035], [0, -0.035]], 72);
   const silver = new THREE.MeshStandardMaterial({ color: "#cfeaf3", metalness: 1, roughness: 0.2 });
-  const coins = [
-    [-1.75, 1.2, 0.5, 1], [1.72, -1.05, 0.8, 1.05], [1.6, 1.45, -0.5, 0.8], [-1.95, -1.15, 0.1, 0.85], [0.3, -1.62, 0.9, 0.7],
-  ].map(([x, y, z, size], i) => {
+  // Where each coin floats with the cards gathered, then fanned out. Every path stays clear of the cards.
+  const coins = (
+    [
+      [[-1.78, 1.32, 0.36], [-1.84, 1.28, 0.5], 1],
+      [[1.5, -0.95, 1.45], [1.6, -1.0, 1.45], 1.05],
+      [[1.15, 1.04, -0.36], [1.6, 1.45, -0.5], 0.8],
+      [[-1.52, -0.92, 0.07], [-1.95, -1.15, 0.1], 0.85],
+      [[0.3, -1.73, 0.65], [0.36, -2.04, 0.9], 0.7],
+    ] as [number[], number[], number][]
+  ).map(([gathered, fanned, size], i) => {
     const item = mesh(coin, i % 2 ? gold : silver, object);
     item.scale.setScalar(size);
-    item.userData.home = new THREE.Vector3(x, y, z);
-    return item;
+    return { item, gathered: new THREE.Vector3(...gathered), fanned: new THREE.Vector3(...fanned) };
   });
 
   return {
@@ -274,9 +280,8 @@ export function cards(): Artefact {
         card.position.set(place * 0.2 * open, -place * 0.52 * open + Math.sin(seconds * 0.8 + i) * 0.03, place * 0.42);
         card.rotation.set(-0.42, 0.34 + Math.sin(seconds * 0.4) * 0.1, -0.16 - place * 0.1 * open);
       });
-      coins.forEach((item, i) => {
-        const home = item.userData.home as THREE.Vector3;
-        item.position.copy(home).multiplyScalar(0.72 + presence * 0.28);
+      coins.forEach(({ item, gathered, fanned }, i) => {
+        item.position.lerpVectors(gathered, fanned, presence);
         item.position.y += Math.sin(seconds * 0.7 + i * 1.7) * 0.09;
         item.rotation.set(1.1 + Math.sin(seconds * 0.5 + i) * 0.5, 0, seconds * (0.25 + i * 0.05) + i);
       });
